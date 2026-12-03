@@ -1,0 +1,222 @@
+{
+  "frames": [
+    {
+      "id": "m1",
+      "box": "L",
+      "boot": "a",
+      "seq": 8,
+      "source": "live",
+      "at": 8
+    },
+    {
+      "id": "m2",
+      "box": "H",
+      "boot": "x",
+      "seq": 8,
+      "source": "archive",
+      "at": 8
+    },
+    {
+      "id": "m3",
+      "box": "N",
+      "boot": "q",
+      "seq": 1,
+      "source": "live",
+      "capture": "c2",
+      "at": 10,
+      "base": "b2"
+    },
+    {
+      "id": "m4",
+      "box": "H",
+      "boot": "x",
+      "seq": 9,
+      "source": "archive",
+      "base": "b1",
+      "at": 9
+    },
+    {
+      "id": "m5",
+      "box": "H2",
+      "boot": "y",
+      "seq": 4,
+      "source": "archive",
+      "base": "b1",
+      "at": 9
+    }
+  ],
+  "points": [
+    {
+      "box": "L",
+      "boot": "a",
+      "base": "b1",
+      "span": [
+        1,
+        10
+      ]
+    },
+    {
+      "box": "N",
+      "boot": "q",
+      "base": "b2",
+      "span": [
+        10,
+        18
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "single",
+      "tracks": [
+        "left"
+      ],
+      "combined": false
+    },
+    {
+      "id": "diff",
+      "tracks": [
+        "left",
+        "right"
+      ],
+      "combined": true
+    }
+  ],
+  "players": [
+    {
+      "id": "p1",
+      "screen": "left",
+      "portable": false,
+      "kind": "visible",
+      "source": "archive",
+      "base": "b1",
+      "at": 9
+    },
+    {
+      "id": "p2",
+      "screen": "left",
+      "portable": false,
+      "kind": "loaded",
+      "source": "live",
+      "base": "b2",
+      "at": 11
+    },
+    {
+      "id": "p3",
+      "screen": "right",
+      "portable": true,
+      "kind": "visible",
+      "source": "live",
+      "base": "b2",
+      "at": 11
+    },
+    {
+      "id": "p4",
+      "screen": "left",
+      "portable": false,
+      "kind": "visible",
+      "source": "archive",
+      "base": "b1",
+      "at": 12
+    },
+    {
+      "id": "p5",
+      "screen": "right",
+      "portable": true,
+      "kind": "visible",
+      "source": "archive",
+      "base": "b1",
+      "at": 13
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t",
+      "view": "single",
+      "source": "archive",
+      "base": "b1",
+      "kind": "collected",
+      "at": 10
+    }
+  ],
+  "shows": [
+    {
+      "id": "s",
+      "views": [
+        "single",
+        "diff"
+      ],
+      "archiveRule": "same-base",
+      "viewerRule": "readable"
+    }
+  ],
+  "assets": [
+    {
+      "id": "PL",
+      "portable": false
+    },
+    {
+      "id": "PR",
+      "portable": true
+    }
+  ],
+  "mounts": [
+    {
+      "screen": "left",
+      "asset": "PL",
+      "show": "s",
+      "span": [
+        4,
+        17
+      ]
+    },
+    {
+      "screen": "right",
+      "asset": "PR",
+      "show": "s",
+      "span": [
+        4,
+        14
+      ]
+    },
+    {
+      "screen": "right",
+      "asset": "PR",
+      "show": "z",
+      "span": [
+        14,
+        21
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "left",
+      "archives": [
+        "m4"
+      ]
+    },
+    {
+      "id": "right",
+      "archives": [
+        "m5"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "b1",
+      "interval": [
+        3,
+        10
+      ]
+    },
+    {
+      "id": "b2",
+      "interval": [
+        10,
+        20
+      ]
+    }
+  ]
+}
