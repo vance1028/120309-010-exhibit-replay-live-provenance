@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>低空装备展台 · 三屏环境观测发布台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">三屏</div>
+        <div>
+          <h1>低空装备展台 · 地面环境观测发布台</h1>
+          <p class="sub">本地合成观测盒与播放端接入 · 全部资料为合成数据，观众端不会出现真实位置或现场记录</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="field">展示项目
+          <select id="showSelect" aria-label="选择展示项目"></select>
+        </label>
+        <div class="clock" id="clock">引擎时钟 t=–</div>
+        <button id="themeBtn" class="btn ghost" title="切换深浅色" aria-label="切换深浅色">🌓</button>
+        <button id="runDemoBtn" class="btn primary">▶ 运行完整演示叙事</button>
+      </div>
+    </header>
+
+    <div id="bannerSlot"></div>
+
+    <main>
+      <section class="screens-grid" aria-label="三块屏">
+        <article class="screen-card" id="card-left">
+          <header>
+            <span class="screen-tag">左屏 · 实时读数位</span>
+            <span class="badge muted" id="badge-left">未接入</span>
+          </header>
+          <div class="reading" id="reading-left"><span class="value">–</span></div>
+          <dl class="meta" id="meta-left"></dl>
+        </article>
+
+        <article class="screen-card center-card" id="card-center">
+          <header>
+            <span class="screen-tag">中屏 · 双轨变化对照</span>
+            <span class="badge muted" id="badge-center">等待</span>
+          </header>
+          <div id="centerBody"></div>
+        </article>
+
+        <article class="screen-card" id="card-right">
+          <header>
+            <span class="screen-tag">右屏 · 历史观测对照位</span>
+            <span class="badge muted" id="badge-right">未接入</span>
+          </header>
+          <div class="reading" id="reading-right"><span class="value">–</span></div>
+          <dl class="meta" id="meta-right"></dl>
+        </article>
+      </section>
+
+      <section class="panels-grid">
+        <section class="panel" id="queuePanel">
+          <h2>编辑队列 · 可比条件与实况确认</h2>
+          <div id="queueBody"></div>
+        </section>
+        <section class="panel" id="ledgerPanel">
+          <h2>发布与归档账本</h2>
+          <div id="ledgerBody"></div>
+        </section>
+      </section>
+
+      <section class="panel console-panel">
+        <h2>编辑命令台 <span class="hint">本地命令总线 POST /api/commands，规则在服务端强制执行</span></h2>
+        <details class="console-details">
+          <summary>打开命令控制台</summary>
+          <div class="console-row">
+            <input id="cmdName" value="situation" placeholder="命令名，如 clip.publish">
+            <textarea id="cmdArgs" rows="3" placeholder='{"showId":"s","at":12}'>{}</textarea>
+          </div>
+          <div class="console-row">
+            <button id="runCmdBtn" class="btn">执行命令</button>
+            <span class="hint">常用：screen.adoptReports、reference.exchange、player.switchTrack、clip.create/publish、audience.claim、archive.build/accept/handover、show.prepareNext、show.confirmLive、show.complete</span>
+          </div>
+          <pre id="cmdResult" class="cmd-result">未执行</pre>
+        </details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      来源纪律：live / archive 严格分标；不同时间基准禁止拼接；混基时中屏拒绝绘制；网络断开只放出清楚标注的「演示回放」，数值相同也不能作为现场实时证据；观众实领以 ticket 为准，POST /receipt 仅证明字节收讫。
+    </footer>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+{
+  "ok": true,
+  "durationMs": 152,
+  "generatedAt": "2026-12-04T08:48:56.101Z",
+  "siteBase": "http://127.0.0.1:46823",
+  "checks": [
+    {
+      "section": "0. 本地数据终端接入（tools/local-site.mjs 契约）",
+      "name": "同一游标重复读取返回同一页（游标仅反映传输位置）",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入（tools/local-site.mjs 契约）",
+      "name": "POST /receipt 仅证明字节收讫（202 received），不代表业务进度",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "分页拉取合成观测盒 5 条来件且 complete",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "到达末尾后按游标重拉不重复接入、不推进设备动作",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "从旧游标重读：帧 id 幂等去重，不产生新事实",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "现场资料（points/views/players/mounts/tickets/references）装载零告警",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "旧盒 m1 协议只带时刻/编号（无 capture/base 字段）",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "新盒 m3 另发 capture 边界 c2 与位置配置 base b2",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "旧盒 m1 的位置配置由 points(box L/boot a, b1, [1,10]) 补出",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "无配置的旧盒 H 帧 m2 不能臆造基准（需片源包/轨道绑定补 base）",
+      "ok": true
+    },
+    {
+      "section": "0. 本地数据终端接入与协议分辨",
+      "name": "跨盒同号 seq（m1/m2 都是 8）按 boot 隔离，不互相覆盖",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "左屏实际显示 = p4：archive/b1 回放",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "右屏实际显示 = p3：live/b2 新基准",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "中屏对比闸门 blocked：禁止用 b2 坐标画 b1 旧帧、禁止把旧帧标实时",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "编辑队列列出 diff 共同画面等待同一可比条件",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "可独立解释的 single 读数（凭证 t）继续展示且 ready",
+      "ok": true
+    },
+    {
+      "section": "1. t=12 冲突态势：左屏回放 b1，右屏实况 b2",
+      "name": "资料中已实领凭证 t 可打开当时范围 {9,9} 与 v1 版本",
+      "ok": true
+    },
+    {
+      "section": "2. 处置选择 B：混基对照剪辑查明缺轨/混基后延迟发布",
+      "name": "混基剪辑发布被闸门拒绝（拒绝码 CLIP_NOT_READY）",
+      "ok": true
+    },
+    {
+      "section": "2. 处置选择 B：混基对照剪辑查明缺轨/混基后延迟发布",
+      "name": "未真正发出的剪辑转为 delayed 且无 sentAt",
+      "ok": true
+    },
+    {
+      "section": "2. 处置选择 B：混基对照剪辑查明缺轨/混基后延迟发布",
+      "name": "延迟原因明确指向基准不一致",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "旧播放机 PL（不可分轨）收到整包并实际整包切换到 b1 回放",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "新屏 PR 整包切换到统一 b1 回放（与资料 p5@13 同口径）",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "t=13 两屏同一 b1 可比条件达成，中屏允许绘制变化",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "配对为 m4/m5 同刻 t=9（b1 有效期 [3,10] 内）",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "统一回放剪辑评估 ready",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "统一回放剪辑发出不可变 v1",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "观众端实际扫描领取（非 /receipt 字节收讫）",
+      "ok": true
+    },
+    {
+      "section": "3. 处置选择 A：冲突片段改为统一回放（同 b1、清楚标注）",
+      "name": "已领取剪辑可打开当时时间范围 [8,9] 与版本快照 digest",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "接管登记包含真实架位与所用片源",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "接管后 s 右屏在 t=15 无在架设备（挂载段已于 14 结束）",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "左屏 PL 挂载到 17：不依赖 PR 的独立读数继续展示",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "s 的多屏真实实显仍不成立（右屏缺失，loaded 包不算实显）",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "PR 旧已载包/回显全部标记为不能确认 s 归档片段",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "PL 时段仍为可用归档证据（设备未被另一端拿走）",
+      "ok": true
+    },
+    {
+      "section": "4. t=14 同一批 PR 被流动场 z 实际拿走",
+      "name": "流动场 z 在真实架位用同一批播放机 PR 与片源继续播出",
+      "ok": true
+    },
+    {
+      "section": "5. t=15 在上一场未获多屏实显时开启下一场 m2 准备",
+      "name": "下一场 m2 以 preparing 建立并携带前一场未决阻塞",
+      "ok": true
+    },
+    {
+      "section": "5. t=15 在上一场未获多屏实显时开启下一场 m2 准备",
+      "name": "开启下一场准备没有代填 s 的结束时间或完成状态",
+      "ok": true
+    },
+    {
+      "section": "5. t=15 在上一场未获多屏实显时开启下一场 m2 准备",
+      "name": "证据不足时提前完成 s 被拒绝（归档未交接）（拒绝码 CARRYOVER_OPEN）",
+      "ok": true
+    },
+    {
+      "section": "5. t=15 在上一场未获多屏实显时开启下一场 m2 准备",
+      "name": "动态新展位合成资料装载零告警（18 帧 / 3 挂载 / 3 播报）",
+      "ok": true
+    },
+    {
+      "section": "6. t=16 晚到实时片段（seq=99）不得覆盖现状，只作校对与补注",
+      "name": "大序号晚到帧被分类为 late-proof 并关联已封闭 b1 区间",
+      "ok": true
+    },
+    {
+      "section": "6. t=16 晚到实时片段（seq=99）不得覆盖现状，只作校对与补注",
+      "name": "晚到帧不改变左屏当前分配（仍是统一回放 b1 剪辑）",
+      "ok": true
+    },
+    {
+      "section": "6. t=16 晚到实时片段（seq=99）不得覆盖现状，只作校对与补注",
+      "name": "已发剪辑实办更正补注（correction 留痕，版本仍为 v1）",
+      "ok": true
+    },
+    {
+      "section": "6. t=16 晚到实时片段（seq=99）不得覆盖现状，只作校对与补注",
+      "name": "观众已领的 v1 快照不被更正改写，补注可随凭证查看",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "归档段识别出可认证完整对照",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "对账解释：承诺内容 [8,9]/b1 由统一回放剪辑完整覆盖；两份证据剪辑均有观众实领",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "断点保留了换基/混基/切换/接管全过程",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "归档方接受该完整对照段",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "晚来实显的增量与需补注剪辑被归档段记录",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "完整对照段完成归档端交接并取得回执",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "b2 实况尝试段无可认证完整对照",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "冲突段被延后且保留全部实际断点（≥5）",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "延后段也完成归档交接（处置=deferred-with-breakpoints）",
+      "ok": true
+    },
+    {
+      "section": "7. 归档端：接受统一回放完整对照；冲突实况段延后并保留断点",
+      "name": "s 在归档交接齐备 + 显式回放收场声明后完成，endAt=17",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "输入端交换参考 d1→d2 并登记有效期/粒度",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "独立历史视图保存且严格限定 d1 原点（5 个采样）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "单轨独立历史评估 ready（自身基准/有效期/采样齐备）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "独立历史剪辑经观众实领，可打开 d1 当时范围 [0,8] 与 v1",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "同批旧播放机 PL 在 m2 左架整包切换 d2（大型场→流动场先后复用）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "更换显示机挂在真实架位并记录所用片源",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "新机 PL2 整包实际显示 d2 实况",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "新屏 PR 支持临时单轨切换到 d-right",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "旧播放机 PL2 请求单轨切换被拒绝并提示只能整包（拒绝码 WHOLE_PACKAGE_ONLY）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "m2 中屏 d2 同基准对照 ready，4 对配对且带数值，可绘制变化曲线",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "m2 d2 对照剪辑已被观众实领，凭票可打开 10..16 / v1 / 4 对数值",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "t=30 仅 PR 可见、PL 仅 loaded，不能确认多屏实况（拒绝码 LIVE_NOT_CONFIRMED）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "早期确认被拒且缺口点名 left（只有 loaded）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "t=39 左右两屏真实 visible 实显齐备，确认实时",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "m2 归档段 readyComparison 且覆盖两份已领剪辑",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "m2 归档交接回执完成（展示与归档可继续的条件被双重验证）",
+      "ok": true
+    },
+    {
+      "section": "8. t=30..42 动态新展位 m2：交换参考 / 换机 / 换轨 / 保存独立历史",
+      "name": "m2 以 live-confirmed 正常完成 endAt=42",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "事件日志完整记录全部办理动作（≥40 条）",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "剪辑账本：2 份已领 + 1 份延迟 + 2 份 m2（历史/对照）共 5 份",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "观众凭证 4 张（资料 t + s 回放 + m2 历史 + m2 对照）",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "归档段 3 个且全部交接",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "晚到校对证据 1 条且未覆盖任何场次状态",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "同一批 PL/PR 先后服务大型场 s 与流动场 m2/z，挂载均挂真实架位",
+      "ok": true
+    },
+    {
+      "section": "9. 全量账本核对",
+      "name": "借出接管与更换显示机均带架位/片源留痕",
+      "ok": true
+    }
+  ],
+  "checkCount": 77,
+  "summary": {
+    "journalEvents": 54,
+    "clips": [
+      {
+        "id": "clip-from-ticket-t",
+        "status": "claimed",
+        "version": 1,
+        "claims": 1,
+        "annotations": 0
+      },
+      {
+        "id": "clip-s-conflict-mixed",
+        "status": "delayed",
+        "version": 0,
+        "claims": 0,
+        "annotations": 0
+      },
+      {
+        "id": "clip-s-unified-b1",
+        "status": "claimed",
+        "version": 1,
+        "claims": 1,
+        "annotations": 1
+      },
+      {
+        "id": "clip_b94706cb34f7",
+        "status": "claimed",
+        "version": 1,
+        "claims": 1,
+        "annotations": 0
+      },
+      {
+        "id": "clip_64358deb1a4c",
+        "status": "claimed",
+        "version": 1,
+        "claims": 1,
+        "annotations": 0
+      }
+    ],
+    "tickets": [
+      {
+        "id": "t",
+        "clipId": "clip-from-ticket-t",
+        "version": 1
+      },
+      {
+        "id": "tk-s-replay-1",
+        "clipId": "clip-s-unified-b1",
+        "version": 1
+      },
+      {
+        "id": "tk-m2-hist",
+        "clipId": "clip_b94706cb34f7",
+        "version": 1
+      },
+      {
+        "id": "tk-m2-diff",
+        "clipId": "clip_64358deb1a4c",
+        "version": 1
+      }
+    ],
+    "archive": [
+      {
+        "id": "arch-s-unified",
+        "disposition": "accepted-complete-comparison",
+        "handed": true,
+        "breakpoints": 5,
+        "lateAdditions": 1
+      },
+      {
+        "id": "arch-s-live-b2-attempt",
+        "disposition": "deferred-with-breakpoints",
+        "handed": true,
+        "breakpoints": 6,
+        "lateAdditions": 0
+      },
+      {
+        "id": "arch-m2-d2-live",
+        "disposition": "accepted-complete-comparison",
+        "handed": true,
+        "breakpoints": 1,
+        "lateAdditions": 0
+      }
+    ],
+    "shows": [
+      {
+        "id": "s",
+        "status": "completed",
+        "endAt": 17,
+        "liveConfirmed": false
+      },
+      {
+        "id": "z",
+        "status": "running",
+        "endAt": null,
+        "liveConfirmed": false
+      },
+      {
+        "id": "m2",
+        "status": "completed",
+        "endAt": 42,
+        "liveConfirmed": true
+      }
+    ],
+    "lateProofs": [
+      {
+        "frameId": "s-late-live-L1",
+        "seq": 99,
+        "linkedRange": "clip-s-unified-b1"
+      }
+    ]
+  }
+}

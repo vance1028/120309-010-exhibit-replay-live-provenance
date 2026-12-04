@@ -1,0 +1,91 @@
+{
+  "_comment": "动态流动展位 m2 的合成资料：所有位置与记录均为虚构合成，观众看不到真实位置或现场记录。d1 为旧历史原点（archive 回放片段），d2 为交换后的新参考（modern 新盒 live，带 capture 边界链与 base 位置配置）。操作时间轴（挂载/播报，30+）与内容时间轴（frame.at，0..16）分离。",
+  "references": [
+    { "id": "d1", "interval": [0, 10], "granularity": 2, "origin": "synthetic-origin-d1", "note": "流动场旧原点参考仪器有效期" },
+    { "id": "d2", "interval": [10, 30], "granularity": 2, "origin": "synthetic-origin-d2", "note": "换参考后的新参考仪器有效期" }
+  ],
+  "points": [
+    { "box": "DB-L", "boot": "dl-old", "base": "d1", "span": [0, 10] },
+    { "box": "DB-L", "boot": "dl-new", "base": "d2", "span": [10, 30] },
+    { "box": "DB-R", "boot": "dr-old", "base": "d1", "span": [0, 10] },
+    { "box": "DB-R", "boot": "dr-new", "base": "d2", "span": [10, 30] }
+  ],
+  "assets": [
+    { "id": "PL", "portable": false, "kind": "old-whole-package" },
+    { "id": "PR", "portable": true, "kind": "new-track-switch" },
+    { "id": "PL2", "portable": false, "kind": "old-whole-package" }
+  ],
+  "views": [
+    { "id": "m2-single-left", "tracks": ["d-left"], "combined": false },
+    { "id": "m2-diff", "tracks": ["d-left", "d-right"], "combined": true }
+  ],
+  "tracks": [
+    {
+      "id": "d-left",
+      "metric": "windSpeed",
+      "unit": "m/s",
+      "archives": ["dl1-0", "dl1-2", "dl1-4", "dl1-6", "dl1-8"]
+    },
+    {
+      "id": "d-right",
+      "metric": "temperature",
+      "unit": "C",
+      "archives": ["dr1-0", "dr1-2", "dr1-4", "dr1-6", "dr1-8"]
+    }
+  ],
+  "mounts": [
+    {
+      "id": "m2-mount-pl",
+      "screen": "left",
+      "asset": "PL",
+      "show": "m2",
+      "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+      "span": [30, 35],
+      "source": "pack-m2-d2-whole-v1"
+    },
+    {
+      "id": "m2-mount-pr",
+      "screen": "right",
+      "asset": "PR",
+      "show": "m2",
+      "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+      "span": [30, 42],
+      "source": "pack-m2-d2-track"
+    },
+    {
+      "id": "m2-mount-pl2",
+      "screen": "left",
+      "asset": "PL2",
+      "show": "m2",
+      "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+      "span": [35, 42],
+      "source": "pack-m2-d2-whole-v2"
+    }
+  ],
+  "players": [
+    { "id": "m2-pl-loaded", "screen": "left", "asset": "PL", "portable": false, "kind": "loaded", "source": "live", "base": "d2", "at": 30, "packageId": "pack-m2-d2-whole-v1" },
+    { "id": "m2-pr-visible", "screen": "right", "asset": "PR", "portable": true, "kind": "visible", "source": "live", "base": "d2", "at": 30, "packageId": "pack-m2-d2-track", "trackId": "d-right" },
+    { "id": "m2-pl2-loaded", "screen": "left", "asset": "PL2", "portable": false, "kind": "loaded", "source": "live", "base": "d2", "at": 35, "packageId": "pack-m2-d2-whole-v2" }
+  ],
+  "frames": [
+    { "id": "dl1-0", "box": "DB-L", "boot": "dl-old", "seq": 1, "source": "archive", "at": 0, "base": "d1", "metric": "windSpeed", "value": 2.1 },
+    { "id": "dr1-0", "box": "DB-R", "boot": "dr-old", "seq": 1, "source": "archive", "at": 0, "base": "d1", "metric": "temperature", "value": 18.2 },
+    { "id": "dl1-2", "box": "DB-L", "boot": "dl-old", "seq": 2, "source": "archive", "at": 2, "base": "d1", "metric": "windSpeed", "value": 2.6 },
+    { "id": "dr1-2", "box": "DB-R", "boot": "dr-old", "seq": 2, "source": "archive", "at": 2, "base": "d1", "metric": "temperature", "value": 18.5 },
+    { "id": "dl1-4", "box": "DB-L", "boot": "dl-old", "seq": 3, "source": "archive", "at": 4, "base": "d1", "metric": "windSpeed", "value": 3.1 },
+    { "id": "dr1-4", "box": "DB-R", "boot": "dr-old", "seq": 3, "source": "archive", "at": 4, "base": "d1", "metric": "temperature", "value": 18.9 },
+    { "id": "dl1-6", "box": "DB-L", "boot": "dl-old", "seq": 4, "source": "archive", "at": 6, "base": "d1", "metric": "windSpeed", "value": 2.8 },
+    { "id": "dr1-6", "box": "DB-R", "boot": "dr-old", "seq": 4, "source": "archive", "at": 6, "base": "d1", "metric": "temperature", "value": 19.1 },
+    { "id": "dl1-8", "box": "DB-L", "boot": "dl-old", "seq": 5, "source": "archive", "at": 8, "base": "d1", "metric": "windSpeed", "value": 3.4 },
+    { "id": "dr1-8", "box": "DB-R", "boot": "dr-old", "seq": 5, "source": "archive", "at": 8, "base": "d1", "metric": "temperature", "value": 19.0 },
+
+    { "id": "dl2-1", "box": "DB-L", "boot": "dl-new", "seq": 1, "source": "live", "capture": "dl-boundary-old", "at": 10, "base": "d2", "metric": "windSpeed", "value": 3.0 },
+    { "id": "dr2-1", "box": "DB-R", "boot": "dr-new", "seq": 1, "source": "live", "capture": "dr-boundary-old", "at": 10, "base": "d2", "metric": "temperature", "value": 19.4 },
+    { "id": "dl2-2", "box": "DB-L", "boot": "dl-new", "seq": 2, "source": "live", "capture": "dl2-1", "at": 12, "base": "d2", "metric": "windSpeed", "value": 3.6 },
+    { "id": "dr2-2", "box": "DB-R", "boot": "dr-new", "seq": 2, "source": "live", "capture": "dr2-1", "at": 12, "base": "d2", "metric": "temperature", "value": 19.8 },
+    { "id": "dl2-3", "box": "DB-L", "boot": "dl-new", "seq": 3, "source": "live", "capture": "dl2-2", "at": 14, "base": "d2", "metric": "windSpeed", "value": 4.1 },
+    { "id": "dr2-3", "box": "DB-R", "boot": "dr-new", "seq": 3, "source": "live", "capture": "dr2-2", "at": 14, "base": "d2", "metric": "temperature", "value": 20.2 },
+    { "id": "dl2-4", "box": "DB-L", "boot": "dl-new", "seq": 4, "source": "live", "capture": "dl2-3", "at": 16, "base": "d2", "metric": "windSpeed", "value": 3.8 },
+    { "id": "dr2-4", "box": "DB-R", "boot": "dr-new", "seq": 4, "source": "live", "capture": "dr2-3", "at": 16, "base": "d2", "metric": "temperature", "value": 20.0 }
+  ]
+}

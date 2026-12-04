@@ -7,6 +7,10 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "site": "node tools/local-site.mjs inputs.json",
+    "booth": "node tools/booth-server.mjs --scenario",
+    "booth-plain": "node tools/booth-server.mjs",
+    "demo": "node tools/demo.mjs"
   }
 }

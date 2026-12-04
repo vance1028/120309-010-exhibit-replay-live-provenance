@@ -1,0 +1,5069 @@
+{
+  "version": 1,
+  "clock": 42,
+  "references": [
+    {
+      "id": "b1",
+      "interval": [
+        3,
+        10
+      ],
+      "granularity": 1,
+      "origin": "origin:b1",
+      "note": ""
+    },
+    {
+      "id": "b2",
+      "interval": [
+        10,
+        20
+      ],
+      "granularity": 1,
+      "origin": "origin:b2",
+      "note": ""
+    },
+    {
+      "id": "d1",
+      "interval": [
+        0,
+        10
+      ],
+      "granularity": 2,
+      "origin": "synthetic-origin-d1",
+      "note": "流动场旧原点参考仪器有效期"
+    },
+    {
+      "id": "d2",
+      "interval": [
+        10,
+        30
+      ],
+      "granularity": 2,
+      "origin": "synthetic-origin-d2",
+      "note": "编辑确认交换后的新参考"
+    }
+  ],
+  "boxConfigs": [
+    {
+      "box": "L",
+      "boot": "a",
+      "base": "b1",
+      "span": [
+        1,
+        10
+      ]
+    },
+    {
+      "box": "N",
+      "boot": "q",
+      "base": "b2",
+      "span": [
+        10,
+        18
+      ]
+    },
+    {
+      "box": "L",
+      "boot": "a",
+      "base": "b1",
+      "span": [
+        1,
+        10
+      ]
+    },
+    {
+      "box": "N",
+      "boot": "q",
+      "base": "b2",
+      "span": [
+        10,
+        18
+      ]
+    },
+    {
+      "box": "DB-L",
+      "boot": "dl-old",
+      "base": "d1",
+      "span": [
+        0,
+        10
+      ]
+    },
+    {
+      "box": "DB-L",
+      "boot": "dl-new",
+      "base": "d2",
+      "span": [
+        10,
+        30
+      ]
+    },
+    {
+      "box": "DB-R",
+      "boot": "dr-old",
+      "base": "d1",
+      "span": [
+        0,
+        10
+      ]
+    },
+    {
+      "box": "DB-R",
+      "boot": "dr-new",
+      "base": "d2",
+      "span": [
+        10,
+        30
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "left",
+      "metric": null,
+      "archiveFrameIds": [
+        "m4"
+      ]
+    },
+    {
+      "id": "right",
+      "metric": null,
+      "archiveFrameIds": [
+        "m5"
+      ]
+    },
+    {
+      "id": "d-left",
+      "metric": "windSpeed",
+      "archiveFrameIds": [
+        "dl1-0",
+        "dl1-2",
+        "dl1-4",
+        "dl1-6",
+        "dl1-8"
+      ]
+    },
+    {
+      "id": "d-right",
+      "metric": "temperature",
+      "archiveFrameIds": [
+        "dr1-0",
+        "dr1-2",
+        "dr1-4",
+        "dr1-6",
+        "dr1-8"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "single",
+      "tracks": [
+        "left"
+      ],
+      "combined": false
+    },
+    {
+      "id": "diff",
+      "tracks": [
+        "left",
+        "right"
+      ],
+      "combined": true
+    },
+    {
+      "id": "m2-single-left",
+      "tracks": [
+        "d-left"
+      ],
+      "combined": false
+    },
+    {
+      "id": "m2-diff",
+      "tracks": [
+        "d-left",
+        "d-right"
+      ],
+      "combined": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "s",
+      "name": "展位项目 s",
+      "kind": "large",
+      "booth": {
+        "label": "合成展位（无真实位置）"
+      },
+      "views": [
+        "single",
+        "diff"
+      ],
+      "archiveRule": "same-base",
+      "viewerRule": "readable",
+      "status": "completed",
+      "livePlan": {
+        "screens": [
+          "left",
+          "right"
+        ],
+        "base": null
+      },
+      "liveConfirmation": null,
+      "referenceHistory": [],
+      "createdAt": 0,
+      "startedAt": 0,
+      "endAt": 17,
+      "completedAt": 17,
+      "attestation": {
+        "kind": "replay-final",
+        "note": "网络断开口径下以清楚标注的统一演示回放完成事实清楚对照并归档；PR 14 借出后仅余 PL 左屏独立内容，未声称多屏实时。",
+        "at": 17
+      },
+      "carriedFrom": null,
+      "nextPreparationId": "m2",
+      "preparationContext": null,
+      "notes": []
+    },
+    {
+      "id": "z",
+      "name": "z（资料挂载场次）",
+      "kind": "mobile",
+      "booth": {
+        "label": "合成展位（无真实位置）"
+      },
+      "views": [],
+      "archiveRule": "same-base",
+      "viewerRule": "readable",
+      "status": "running",
+      "livePlan": {
+        "screens": [
+          "left",
+          "right"
+        ],
+        "base": null
+      },
+      "liveConfirmation": null,
+      "referenceHistory": [],
+      "createdAt": 14,
+      "startedAt": null,
+      "endAt": null,
+      "completedAt": null,
+      "attestation": null,
+      "carriedFrom": null,
+      "nextPreparationId": null,
+      "preparationContext": null,
+      "notes": []
+    },
+    {
+      "id": "m2",
+      "name": "动态流动展位·合成新场",
+      "kind": "mobile",
+      "booth": {
+        "label": "合成展位（无真实位置）"
+      },
+      "views": [
+        "m2-single-left",
+        "m2-diff"
+      ],
+      "archiveRule": "same-base",
+      "viewerRule": "readable",
+      "status": "completed",
+      "livePlan": {
+        "screens": [
+          "left",
+          "right"
+        ],
+        "base": "d2"
+      },
+      "liveConfirmation": {
+        "confirmed": true,
+        "at": 39,
+        "base": "d2",
+        "evidence": [
+          {
+            "screen": "left",
+            "assetId": "PL2",
+            "reportId": "rep_84db1e817a78",
+            "at": 36,
+            "base": "d2",
+            "trackId": null
+          },
+          {
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_ce0f93691f6b",
+            "at": 36,
+            "base": "d2",
+            "trackId": "d-right"
+          }
+        ],
+        "missing": []
+      },
+      "referenceHistory": [
+        {
+          "at": 31,
+          "from": "d1",
+          "to": "d2",
+          "reference": "d2"
+        }
+      ],
+      "createdAt": 15,
+      "startedAt": 30,
+      "endAt": 42,
+      "completedAt": 42,
+      "attestation": null,
+      "carriedFrom": "s",
+      "nextPreparationId": null,
+      "preparationContext": {
+        "preparedAt": 15,
+        "prevShowId": "s",
+        "prevStatus": "running",
+        "prevEndAt": null,
+        "prevLiveConfirmed": false,
+        "prevArchiveHanded": [],
+        "openBlockers": [
+          {
+            "code": "ARCHIVE_NOT_HANDED",
+            "message": "尚无归档端交接记录：需要归档方接受一段完整对照，或对冲突段做“延后并保留断点”的交接"
+          },
+          {
+            "code": "LIVE_NOT_CONFIRMED",
+            "message": "尚未收到 left、right 多屏真实实显；可先确认实况，或由编辑显式声明以清楚标注的统一回放收场（replay-final）",
+            "missing": [
+              "left",
+              "right"
+            ]
+          }
+        ],
+        "note": "下一场可先行准备；前一场的结束与归档结果不得由本操作代填"
+      },
+      "notes": []
+    }
+  ],
+  "screens": [
+    {
+      "key": "s:left",
+      "showId": "s",
+      "screen": "left",
+      "mode": "replay",
+      "base": "b1",
+      "source": "archive",
+      "label": "演示回放（合成资料，非现场实时证据）",
+      "trackId": "left",
+      "clipId": null,
+      "sideTrackId": null,
+      "frameIds": null,
+      "range": null,
+      "evidenceReportId": "rep_8ecb38886517",
+      "assetId": "PL",
+      "updatedAt": 13
+    },
+    {
+      "key": "s:right",
+      "showId": "s",
+      "screen": "right",
+      "mode": "replay",
+      "base": "b1",
+      "source": "archive",
+      "label": "演示回放（合成资料，非现场实时证据）",
+      "trackId": "right",
+      "clipId": null,
+      "sideTrackId": null,
+      "frameIds": null,
+      "range": null,
+      "evidenceReportId": "rep_c1764ce92ec5",
+      "assetId": "PR",
+      "updatedAt": 13
+    },
+    {
+      "key": "m2:left",
+      "showId": "m2",
+      "screen": "left",
+      "mode": "live",
+      "base": "d2",
+      "source": "live",
+      "label": "实况（合成观测盒）",
+      "trackId": "d-left",
+      "clipId": null,
+      "sideTrackId": null,
+      "frameIds": [
+        "dl2-1",
+        "dl2-2",
+        "dl2-3",
+        "dl2-4"
+      ],
+      "range": null,
+      "updatedAt": 36
+    },
+    {
+      "key": "m2:right",
+      "showId": "m2",
+      "screen": "right",
+      "mode": "live",
+      "base": "d2",
+      "source": "live",
+      "label": "实况（合成观测盒）",
+      "trackId": "d-right",
+      "clipId": null,
+      "sideTrackId": null,
+      "frameIds": [
+        "dr2-1",
+        "dr2-2",
+        "dr2-3",
+        "dr2-4"
+      ],
+      "range": null,
+      "updatedAt": 36
+    }
+  ],
+  "savedViews": [
+    {
+      "id": "hview_8aff3cbc8e64",
+      "showId": "m2",
+      "viewId": "m2-single-left",
+      "name": "流动场旧原点 d1·左轨风速独立历史",
+      "base": "d1",
+      "range": {
+        "from": 0,
+        "to": 8
+      },
+      "tracks": [
+        {
+          "trackId": "d-left",
+          "base": "d1",
+          "frameIds": [
+            "dl1-0",
+            "dl1-2",
+            "dl1-4",
+            "dl1-6",
+            "dl1-8"
+          ]
+        }
+      ],
+      "granularity": null,
+      "kind": "independent-history",
+      "savedAt": 32,
+      "digest": "digest_f8615f85ab42"
+    }
+  ],
+  "clips": [
+    {
+      "id": "clip-from-ticket-t",
+      "showId": "s",
+      "viewId": "single",
+      "title": "观众实领剪辑 t（single / b1）",
+      "mode": "independent",
+      "label": "独立历史视图（单轨，不暗示与他侧同刻）；资料凭证 source=archive base=b1",
+      "base": "b1",
+      "range": {
+        "from": 9,
+        "to": 9
+      },
+      "sides": [
+        {
+          "trackId": "left",
+          "baseId": "b1",
+          "frameIds": null,
+          "granularity": null,
+          "declaredMode": "independent"
+        }
+      ],
+      "status": "claimed",
+      "delayReason": null,
+      "missingTracks": [],
+      "evaluation": {
+        "at": 16,
+        "status": "ready",
+        "comparable": true,
+        "mayDraw": true,
+        "canDrawChange": false,
+        "base": "b1",
+        "commonValid": [
+          3,
+          10
+        ],
+        "pairs": [
+          {
+            "t": 9,
+            "left": {
+              "frameId": "m4",
+              "at": 9,
+              "value": null,
+              "metric": null
+            },
+            "right": null
+          }
+        ],
+        "pairedCount": 1,
+        "reasons": [],
+        "missing": []
+      },
+      "versions": [
+        {
+          "clipId": "clip-from-ticket-t",
+          "version": 1,
+          "at": 10,
+          "showId": "s",
+          "viewId": "single",
+          "title": "观众实领剪辑 t（single / b1）",
+          "mode": "independent",
+          "label": "独立历史视图（单轨，不暗示与他侧同刻）；资料凭证 source=archive base=b1",
+          "base": "b1",
+          "range": {
+            "from": 9,
+            "to": 9
+          },
+          "sides": [
+            {
+              "trackId": "left",
+              "baseId": "b1",
+              "frameIds": null
+            }
+          ],
+          "seededFromTicket": "t",
+          "digest": "4add1b721ea19170"
+        }
+      ],
+      "currentVersion": 1,
+      "sentAt": 10,
+      "sentTo": [],
+      "claims": [
+        {
+          "ticketId": "t",
+          "audienceId": "field-audience",
+          "at": 10,
+          "version": 1,
+          "claimedRange": {
+            "from": 9,
+            "to": 9
+          }
+        }
+      ],
+      "annotations": [],
+      "createdAt": 10,
+      "updatedAt": 16,
+      "provenanceSource": "archive"
+    },
+    {
+      "id": "clip-s-conflict-mixed",
+      "showId": "s",
+      "viewId": "diff",
+      "title": "冲突窗口：左 b1 旧帧 + 右 b2 新基准（不得绘制）",
+      "mode": "live",
+      "label": "实况（合成观测盒）",
+      "base": null,
+      "range": {
+        "from": 8,
+        "to": 10
+      },
+      "sides": [
+        {
+          "trackId": "left",
+          "baseId": "b1",
+          "frameIds": [
+            "m4"
+          ],
+          "granularity": null,
+          "declaredMode": "replay"
+        },
+        {
+          "trackId": "right",
+          "baseId": "b2",
+          "frameIds": [
+            "m3"
+          ],
+          "granularity": null,
+          "declaredMode": "live"
+        }
+      ],
+      "status": "delayed",
+      "delayReason": "各轨时间基准不一致（b1、b2）：不能用新基准坐标绘制旧基准帧，更不能把回放旧帧标成实时",
+      "missingTracks": [
+        "left",
+        "right"
+      ],
+      "evaluation": {
+        "at": 16,
+        "status": "blocked",
+        "comparable": false,
+        "mayDraw": false,
+        "canDrawChange": false,
+        "base": "b1|b2",
+        "commonValid": null,
+        "pairs": [],
+        "pairedCount": 0,
+        "reasons": [
+          {
+            "code": "BASE_MISMATCH",
+            "message": "各轨时间基准不一致（b1、b2）：不能用新基准坐标绘制旧基准帧，更不能把回放旧帧标成实时",
+            "bases": [
+              "b1",
+              "b2"
+            ]
+          }
+        ],
+        "missing": [
+          "left",
+          "right"
+        ]
+      },
+      "versions": [],
+      "currentVersion": 0,
+      "sentAt": null,
+      "sentTo": [],
+      "claims": [],
+      "annotations": [],
+      "createdAt": 12,
+      "updatedAt": 16
+    },
+    {
+      "id": "clip-s-unified-b1",
+      "showId": "s",
+      "viewId": "diff",
+      "title": "s 场冲突段统一回放完整对照（b1）",
+      "mode": "replay",
+      "label": "演示回放（合成资料，数值即使相同也不是现场实时证据）",
+      "base": "b1",
+      "range": {
+        "from": 8,
+        "to": 9
+      },
+      "sides": [
+        {
+          "trackId": "left",
+          "baseId": "b1",
+          "frameIds": [
+            "m4"
+          ],
+          "granularity": null,
+          "declaredMode": "replay"
+        },
+        {
+          "trackId": "right",
+          "baseId": "b1",
+          "frameIds": [
+            "m5"
+          ],
+          "granularity": null,
+          "declaredMode": "replay"
+        }
+      ],
+      "status": "claimed",
+      "delayReason": null,
+      "missingTracks": [],
+      "evaluation": {
+        "at": 16,
+        "status": "ready",
+        "comparable": true,
+        "mayDraw": true,
+        "canDrawChange": false,
+        "base": "b1",
+        "commonValid": [
+          3,
+          10
+        ],
+        "pairs": [
+          {
+            "t": 9,
+            "delta": 0,
+            "left": {
+              "frameId": "m4",
+              "at": 9,
+              "value": null,
+              "metric": null,
+              "source": "archive",
+              "base": "b1"
+            },
+            "right": {
+              "frameId": "m5",
+              "at": 9,
+              "value": null,
+              "metric": null,
+              "source": "archive",
+              "base": "b1"
+            }
+          }
+        ],
+        "pairedCount": 1,
+        "reasons": [],
+        "missing": []
+      },
+      "versions": [
+        {
+          "clipId": "clip-s-unified-b1",
+          "version": 1,
+          "at": 13,
+          "showId": "s",
+          "viewId": "diff",
+          "title": "s 场冲突段统一回放完整对照（b1）",
+          "mode": "replay",
+          "label": "演示回放（合成资料，数值即使相同也不是现场实时证据）",
+          "base": "b1",
+          "range": {
+            "from": 8,
+            "to": 9
+          },
+          "sides": [
+            {
+              "trackId": "left",
+              "baseId": "b1",
+              "frameIds": [
+                "m4"
+              ]
+            },
+            {
+              "trackId": "right",
+              "baseId": "b1",
+              "frameIds": [
+                "m5"
+              ]
+            }
+          ],
+          "evaluationDigest": "373a047d1afea5b8",
+          "sentTo": [
+            "hall-audience"
+          ],
+          "digest": "028fa5b37c47330b"
+        }
+      ],
+      "currentVersion": 1,
+      "sentAt": 13,
+      "sentTo": [
+        "hall-audience"
+      ],
+      "claims": [
+        {
+          "ticketId": "tk-s-replay-1",
+          "audienceId": "aud-s-01",
+          "at": 13,
+          "version": 1,
+          "claimedRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "id": "note_dc8d9176c31a",
+          "at": 16,
+          "kind": "correction",
+          "text": "【更正】晚到实况片段 s-late-live-L1（L/a，seq=99，内容时刻 t=9，b1）校对：左轨该刻风速读数补正为 3.9 m/s；仅作历史校对说明，不改变已发布回放版本",
+          "by": "field-editor",
+          "appliesToVersion": 1,
+          "evidenceFrameIds": [
+            "s-late-live-L1"
+          ]
+        }
+      ],
+      "createdAt": 13,
+      "updatedAt": 16
+    },
+    {
+      "id": "clip_4e9c9a07b73b",
+      "showId": "m2",
+      "viewId": "m2-single-left",
+      "title": "m2 独立历史·d1 左轨风速（不暗示与 d2 右轨同刻）",
+      "mode": "independent",
+      "label": "独立历史视图（单轨，不暗示与他侧同刻）",
+      "base": "d1",
+      "range": {
+        "from": 0,
+        "to": 8
+      },
+      "sides": [
+        {
+          "trackId": "d-left",
+          "baseId": "d1",
+          "frameIds": null,
+          "granularity": null,
+          "declaredMode": "independent"
+        }
+      ],
+      "status": "claimed",
+      "delayReason": null,
+      "missingTracks": [],
+      "evaluation": {
+        "at": 40,
+        "status": "ready",
+        "comparable": true,
+        "mayDraw": true,
+        "canDrawChange": true,
+        "base": "d1",
+        "commonValid": [
+          0,
+          10
+        ],
+        "pairs": [
+          {
+            "t": 0,
+            "left": {
+              "frameId": "dl1-0",
+              "at": 0,
+              "value": 2.1,
+              "metric": "windSpeed"
+            },
+            "right": null
+          },
+          {
+            "t": 2,
+            "left": {
+              "frameId": "dl1-2",
+              "at": 2,
+              "value": 2.6,
+              "metric": "windSpeed"
+            },
+            "right": null
+          },
+          {
+            "t": 4,
+            "left": {
+              "frameId": "dl1-4",
+              "at": 4,
+              "value": 3.1,
+              "metric": "windSpeed"
+            },
+            "right": null
+          },
+          {
+            "t": 6,
+            "left": {
+              "frameId": "dl1-6",
+              "at": 6,
+              "value": 2.8,
+              "metric": "windSpeed"
+            },
+            "right": null
+          },
+          {
+            "t": 8,
+            "left": {
+              "frameId": "dl1-8",
+              "at": 8,
+              "value": 3.4,
+              "metric": "windSpeed"
+            },
+            "right": null
+          }
+        ],
+        "pairedCount": 5,
+        "reasons": [],
+        "missing": []
+      },
+      "versions": [
+        {
+          "clipId": "clip_4e9c9a07b73b",
+          "version": 1,
+          "at": 32,
+          "showId": "m2",
+          "viewId": "m2-single-left",
+          "title": "m2 独立历史·d1 左轨风速（不暗示与 d2 右轨同刻）",
+          "mode": "independent",
+          "label": "独立历史视图（单轨，不暗示与他侧同刻）",
+          "base": "d1",
+          "range": {
+            "from": 0,
+            "to": 8
+          },
+          "sides": [
+            {
+              "trackId": "d-left",
+              "baseId": "d1",
+              "frameIds": null
+            }
+          ],
+          "evaluationDigest": "81bd24fe8051f691",
+          "sentTo": [],
+          "digest": "964950d7cded217d"
+        }
+      ],
+      "currentVersion": 1,
+      "sentAt": 32,
+      "sentTo": [],
+      "claims": [
+        {
+          "ticketId": "tk-m2-hist",
+          "audienceId": "aud-m2-hist",
+          "at": 33,
+          "version": 1,
+          "claimedRange": {
+            "from": 0,
+            "to": 8
+          }
+        }
+      ],
+      "annotations": [],
+      "createdAt": 32,
+      "updatedAt": 40
+    },
+    {
+      "id": "clip_251823c31298",
+      "showId": "m2",
+      "viewId": "m2-diff",
+      "title": "m2 动态新场·d2 风速↔温度变化对照（合成实况）",
+      "mode": "live",
+      "label": "实况（合成观测盒；资料全部为合成数据）",
+      "base": "d2",
+      "range": {
+        "from": 10,
+        "to": 16
+      },
+      "sides": [
+        {
+          "trackId": "d-left",
+          "baseId": "d2",
+          "frameIds": [
+            "dl2-1",
+            "dl2-2",
+            "dl2-3",
+            "dl2-4"
+          ],
+          "granularity": null,
+          "declaredMode": "live"
+        },
+        {
+          "trackId": "d-right",
+          "baseId": "d2",
+          "frameIds": [
+            "dr2-1",
+            "dr2-2",
+            "dr2-3",
+            "dr2-4"
+          ],
+          "granularity": null,
+          "declaredMode": "live"
+        }
+      ],
+      "status": "claimed",
+      "delayReason": null,
+      "missingTracks": [],
+      "evaluation": {
+        "at": 40,
+        "status": "ready",
+        "comparable": true,
+        "mayDraw": true,
+        "canDrawChange": true,
+        "base": "d2",
+        "commonValid": [
+          10,
+          30
+        ],
+        "pairs": [
+          {
+            "t": 10,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-1",
+              "at": 10,
+              "value": 3,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-1",
+              "at": 10,
+              "value": 19.4,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 12,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-2",
+              "at": 12,
+              "value": 3.6,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-2",
+              "at": 12,
+              "value": 19.8,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 14,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-3",
+              "at": 14,
+              "value": 4.1,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-3",
+              "at": 14,
+              "value": 20.2,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 16,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-4",
+              "at": 16,
+              "value": 3.8,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-4",
+              "at": 16,
+              "value": 20,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          }
+        ],
+        "pairedCount": 4,
+        "reasons": [],
+        "missing": []
+      },
+      "versions": [
+        {
+          "clipId": "clip_251823c31298",
+          "version": 1,
+          "at": 37,
+          "showId": "m2",
+          "viewId": "m2-diff",
+          "title": "m2 动态新场·d2 风速↔温度变化对照（合成实况）",
+          "mode": "live",
+          "label": "实况（合成观测盒；资料全部为合成数据）",
+          "base": "d2",
+          "range": {
+            "from": 10,
+            "to": 16
+          },
+          "sides": [
+            {
+              "trackId": "d-left",
+              "baseId": "d2",
+              "frameIds": [
+                "dl2-1",
+                "dl2-2",
+                "dl2-3",
+                "dl2-4"
+              ]
+            },
+            {
+              "trackId": "d-right",
+              "baseId": "d2",
+              "frameIds": [
+                "dr2-1",
+                "dr2-2",
+                "dr2-3",
+                "dr2-4"
+              ]
+            }
+          ],
+          "evaluationDigest": "918e5ff7041f7f04",
+          "sentTo": [
+            "aud-m2-hall"
+          ],
+          "digest": "a29167e77a34ca2b"
+        }
+      ],
+      "currentVersion": 1,
+      "sentAt": 37,
+      "sentTo": [
+        "aud-m2-hall"
+      ],
+      "claims": [
+        {
+          "ticketId": "tk-m2-diff",
+          "audienceId": "aud-m2-live",
+          "at": 38,
+          "version": 1,
+          "claimedRange": {
+            "from": 10,
+            "to": 16
+          }
+        }
+      ],
+      "annotations": [],
+      "createdAt": 37,
+      "updatedAt": 40
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t",
+      "clipId": "clip-from-ticket-t",
+      "view": "single",
+      "source": "archive",
+      "base": "b1",
+      "kind": "collected",
+      "at": 10,
+      "version": 1
+    },
+    {
+      "id": "tk-s-replay-1",
+      "clipId": "clip-s-unified-b1",
+      "audienceId": "aud-s-01",
+      "at": 13,
+      "version": 1,
+      "kind": "collected"
+    },
+    {
+      "id": "tk-m2-hist",
+      "clipId": "clip_4e9c9a07b73b",
+      "audienceId": "aud-m2-hist",
+      "at": 33,
+      "version": 1,
+      "kind": "collected"
+    },
+    {
+      "id": "tk-m2-diff",
+      "clipId": "clip_251823c31298",
+      "audienceId": "aud-m2-live",
+      "at": 38,
+      "version": 1,
+      "kind": "collected"
+    }
+  ],
+  "fleet": {
+    "assets": [
+      {
+        "id": "PL",
+        "portable": false,
+        "kind": "old-whole-package"
+      },
+      {
+        "id": "PR",
+        "portable": true,
+        "kind": "new-track-switch"
+      },
+      {
+        "id": "PL2",
+        "portable": false,
+        "kind": "old-whole-package"
+      }
+    ],
+    "mounts": [
+      {
+        "id": "mount-s-left-PL",
+        "showId": "s",
+        "screen": "left",
+        "assetId": "PL",
+        "rack": "s/left（资料挂载）",
+        "span": [
+          4,
+          17
+        ],
+        "source": null,
+        "note": null
+      },
+      {
+        "id": "mount-s-right-PR",
+        "showId": "s",
+        "screen": "right",
+        "assetId": "PR",
+        "rack": "s/right（资料挂载）",
+        "span": [
+          4,
+          14
+        ],
+        "source": null,
+        "note": null
+      },
+      {
+        "id": "mount-z-right-PR",
+        "showId": "z",
+        "screen": "right",
+        "assetId": "PR",
+        "rack": "z/right（资料挂载）",
+        "span": [
+          14,
+          21
+        ],
+        "source": null,
+        "note": null
+      },
+      {
+        "id": "m2-mount-pl",
+        "showId": "m2",
+        "screen": "left",
+        "assetId": "PL",
+        "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+        "span": [
+          30,
+          35
+        ],
+        "source": "pack-m2-d2-whole-v1",
+        "note": null
+      },
+      {
+        "id": "m2-mount-pr",
+        "showId": "m2",
+        "screen": "right",
+        "assetId": "PR",
+        "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+        "span": [
+          30,
+          42
+        ],
+        "source": "pack-m2-d2-track",
+        "note": null
+      },
+      {
+        "id": "m2-mount-pl2",
+        "showId": "m2",
+        "screen": "left",
+        "assetId": "PL2",
+        "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+        "span": [
+          35,
+          42
+        ],
+        "source": "pack-m2-d2-whole-v2",
+        "note": null
+      }
+    ],
+    "reports": [
+      {
+        "id": "p1",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 9,
+        "packageId": null,
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "p2",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "loaded",
+        "source": "live",
+        "base": "b2",
+        "at": 11,
+        "packageId": null,
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "p3",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "live",
+        "base": "b2",
+        "at": 11,
+        "packageId": null,
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "p4",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 12,
+        "packageId": null,
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "p5",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 13,
+        "packageId": null,
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "rep_51db03fd5db6",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "loaded",
+        "source": "archive",
+        "base": "b1",
+        "at": 12,
+        "packageId": "pkg-s-replay-b1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": null
+      },
+      {
+        "id": "rep_8ecb38886517",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 12,
+        "packageId": "pkg-s-replay-b1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": "s"
+      },
+      {
+        "id": "rep_73ac1b297897",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "loaded",
+        "source": "archive",
+        "base": "b1",
+        "at": 13,
+        "packageId": "pkg-s-replay-b1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": null
+      },
+      {
+        "id": "rep_c1764ce92ec5",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 13,
+        "packageId": "pkg-s-replay-b1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": "s"
+      },
+      {
+        "id": "rep_765711042870",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "loaded",
+        "source": "archive",
+        "base": "b1",
+        "at": 15,
+        "packageId": "pkg-z-show",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": null
+      },
+      {
+        "id": "rep_ff9e6eb0c2fc",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "archive",
+        "base": "b1",
+        "at": 15,
+        "packageId": "pkg-z-show",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": "z"
+      },
+      {
+        "id": "m2-pl-loaded",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "loaded",
+        "source": "live",
+        "base": "d2",
+        "at": 30,
+        "packageId": "pack-m2-d2-whole-v1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "m2-pr-visible",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "live",
+        "base": "d2",
+        "at": 30,
+        "packageId": "pack-m2-d2-track",
+        "trackId": "d-right",
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "m2-pl2-loaded",
+        "screen": "left",
+        "assetId": "PL2",
+        "portable": false,
+        "kind": "loaded",
+        "source": "live",
+        "base": "d2",
+        "at": 35,
+        "packageId": "pack-m2-d2-whole-v2",
+        "trackId": null,
+        "temporary": false,
+        "origin": "material",
+        "showId": null
+      },
+      {
+        "id": "rep_d70df12ed562",
+        "screen": "left",
+        "assetId": "PL",
+        "portable": false,
+        "kind": "visible",
+        "source": "live",
+        "base": "d2",
+        "at": 34,
+        "packageId": "pack-m2-d2-whole-v1",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": "m2"
+      },
+      {
+        "id": "rep_2558f8696a1e",
+        "screen": "left",
+        "assetId": "PL2",
+        "portable": false,
+        "kind": "loaded",
+        "source": "live",
+        "base": "d2",
+        "at": 35,
+        "packageId": "pack-m2-d2-whole-v2",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": null
+      },
+      {
+        "id": "rep_84db1e817a78",
+        "screen": "left",
+        "assetId": "PL2",
+        "portable": false,
+        "kind": "visible",
+        "source": "live",
+        "base": "d2",
+        "at": 36,
+        "packageId": "pack-m2-d2-whole-v2",
+        "trackId": null,
+        "temporary": false,
+        "origin": "command",
+        "showId": "m2"
+      },
+      {
+        "id": "rep_ce0f93691f6b",
+        "screen": "right",
+        "assetId": "PR",
+        "portable": true,
+        "kind": "visible",
+        "source": "live",
+        "base": "d2",
+        "at": 36,
+        "packageId": null,
+        "trackId": "d-right",
+        "temporary": true,
+        "origin": "command",
+        "showId": "m2"
+      }
+    ],
+    "loadedPackages": [
+      {
+        "assetId": "PL",
+        "packages": [
+          {
+            "packageId": "pkg-s-replay-b1",
+            "at": 12,
+            "source": "archive",
+            "base": "b1"
+          },
+          {
+            "packageId": "pack-m2-d2-whole-v1",
+            "at": 30,
+            "source": "live",
+            "base": "d2"
+          }
+        ]
+      },
+      {
+        "assetId": "PR",
+        "packages": [
+          {
+            "packageId": "pkg-s-replay-b1",
+            "at": 13,
+            "source": "archive",
+            "base": "b1"
+          },
+          {
+            "packageId": "pkg-z-show",
+            "at": 15,
+            "source": "archive",
+            "base": "b1"
+          }
+        ]
+      },
+      {
+        "assetId": "PL2",
+        "packages": [
+          {
+            "packageId": "pack-m2-d2-whole-v2",
+            "at": 35,
+            "source": "live",
+            "base": "d2"
+          }
+        ]
+      }
+    ],
+    "tempTracks": [
+      {
+        "assetId": "PR",
+        "trackId": "d-right",
+        "at": 36,
+        "temporary": true,
+        "version": "track-d-right-v1"
+      }
+    ],
+    "takeovers": [
+      {
+        "id": "take_3c481a2dc1fb",
+        "assetId": "PR",
+        "at": 14,
+        "byShowId": "z",
+        "fromShowId": "s",
+        "rack": "流动展位 z·右架（合成 RACK-Z-R）",
+        "source": "z-pack-pr"
+      }
+    ],
+    "replacements": [
+      {
+        "id": "repl_3194e83a9ddd",
+        "at": 35,
+        "showId": "m2",
+        "screen": "left",
+        "oldAssetId": "PL",
+        "newAssetId": "PL2",
+        "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+        "source": "pack-m2-d2-whole-v2"
+      }
+    ]
+  },
+  "archive": {
+    "packages": [
+      {
+        "id": "arch-s-unified",
+        "showId": "s",
+        "title": "s 场 b1 统一回放完整对照（事实清楚）",
+        "createdAt": 16,
+        "updatedAt": 16,
+        "promise": {
+          "content": {
+            "base": "b1",
+            "from": 8,
+            "to": 9
+          },
+          "airWindow": [
+            12,
+            14
+          ],
+          "views": [
+            "diff",
+            "single"
+          ]
+        },
+        "clipIds": [
+          "clip-s-unified-b1",
+          "clip-from-ticket-t"
+        ],
+        "clipEvidence": [
+          {
+            "clipId": "clip-s-unified-b1",
+            "title": "s 场冲突段统一回放完整对照（b1）",
+            "mode": "replay",
+            "label": "演示回放（合成资料，数值即使相同也不是现场实时证据）",
+            "base": "b1",
+            "range": {
+              "from": 8,
+              "to": 9
+            },
+            "status": "claimed",
+            "currentVersion": 1,
+            "claims": [
+              {
+                "ticketId": "tk-s-replay-1",
+                "audienceId": "aud-s-01",
+                "at": 13,
+                "version": 1
+              }
+            ],
+            "annotations": 1,
+            "comparison": {
+              "status": "ready",
+              "base": "b1",
+              "pairedCount": 1,
+              "canDrawChange": false,
+              "reasons": []
+            }
+          },
+          {
+            "clipId": "clip-from-ticket-t",
+            "title": "观众实领剪辑 t（single / b1）",
+            "mode": "independent",
+            "label": "独立历史视图（单轨，不暗示与他侧同刻）；资料凭证 source=archive base=b1",
+            "base": "b1",
+            "range": {
+              "from": 9,
+              "to": 9
+            },
+            "status": "claimed",
+            "currentVersion": 1,
+            "claims": [
+              {
+                "ticketId": "t",
+                "audienceId": "field-audience",
+                "at": 10,
+                "version": 1
+              }
+            ],
+            "annotations": 0,
+            "comparison": {
+              "status": "ready",
+              "base": "b1",
+              "pairedCount": 1,
+              "canDrawChange": false,
+              "reasons": []
+            }
+          }
+        ],
+        "displayedIntervals": [
+          {
+            "id": "iv-p1",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "p1",
+            "rack": "s/left（资料挂载）",
+            "start": 9,
+            "end": 12,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-p3",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "p3",
+            "rack": "s/right（资料挂载）",
+            "start": 11,
+            "end": 13,
+            "source": "live",
+            "base": "b2",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "live",
+            "origin": "material",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          },
+          {
+            "id": "iv-p4",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "p4",
+            "rack": "s/left（资料挂载）",
+            "start": 12,
+            "end": 16,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-rep_8ecb38886517",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "rep_8ecb38886517",
+            "rack": "s/left（资料挂载）",
+            "start": 12,
+            "end": 16,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": "pkg-s-replay-b1",
+            "temporary": false,
+            "mode": "replay",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-p5",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "p5",
+            "rack": "s/right（资料挂载）",
+            "start": 13,
+            "end": 14,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          },
+          {
+            "id": "iv-rep_c1764ce92ec5",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_c1764ce92ec5",
+            "rack": "s/right（资料挂载）",
+            "start": 13,
+            "end": 14,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": "pkg-s-replay-b1",
+            "temporary": false,
+            "mode": "replay",
+            "origin": "command",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          }
+        ],
+        "breakpoints": [
+          {
+            "at": 10,
+            "type": "reference-boundary",
+            "detail": "b1 参考有效期止于 10，b2 自 10 起；历史原点改变不可拼"
+          },
+          {
+            "at": 11,
+            "type": "baseline-switch",
+            "detail": "右屏 PR 已显示 live/b2（p3），左屏 PL 仍为 b1 回放（p1/p4）"
+          },
+          {
+            "at": 12,
+            "type": "mixed-base-block",
+            "detail": "对比屏拒绝 b1/b2 混基绘制；混基剪辑延迟未发"
+          },
+          {
+            "at": 13,
+            "type": "display-switch",
+            "screen": "right",
+            "from": {
+              "asset": "PR",
+              "source": "live",
+              "base": "b2",
+              "mode": "live"
+            },
+            "to": {
+              "asset": "PR",
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay"
+            },
+            "detail": "right 屏在 t=13 从 live/b2/PR 切到 archive/b1/PR"
+          },
+          {
+            "at": 14,
+            "type": "device-takeover",
+            "screen": null,
+            "assetId": "PR",
+            "detail": "播放机 PR 于 t=14 被 z 实际拿走（架位 流动展位 z·右架（合成 RACK-Z-R），片源 z-pack-pr），旧回显对本场归档失效"
+          }
+        ],
+        "coverage": {
+          "promisedContent": {
+            "base": "b1",
+            "from": 8,
+            "to": 9
+          },
+          "promisedAirWindow": [
+            12,
+            14
+          ],
+          "promisedViews": [
+            "diff",
+            "single"
+          ],
+          "clipCoverage": [
+            {
+              "clipId": "clip-s-unified-b1",
+              "status": "claimed",
+              "version": 1,
+              "range": {
+                "from": 8,
+                "to": 9
+              },
+              "base": "b1",
+              "ready": true,
+              "claims": [
+                "tk-s-replay-1"
+              ]
+            },
+            {
+              "clipId": "clip-from-ticket-t",
+              "status": "claimed",
+              "version": 1,
+              "range": {
+                "from": 9,
+                "to": 9
+              },
+              "base": "b1",
+              "ready": true,
+              "claims": [
+                "t"
+              ]
+            }
+          ],
+          "displayedIntervals": [
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 9,
+              "end": 12,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 11,
+              "end": 13,
+              "source": "live",
+              "base": "b2",
+              "mode": "live",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            },
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 12,
+              "end": 16,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 12,
+              "end": 16,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 13,
+              "end": 14,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 13,
+              "end": 14,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            }
+          ],
+          "usableDisplayCount": 3,
+          "staleEchoCount": 3,
+          "claimedClipCount": 2,
+          "contentCovered": [
+            {
+              "clipId": "clip-s-unified-b1",
+              "version": 1,
+              "range": {
+                "from": 8,
+                "to": 9
+              },
+              "claimed": true
+            }
+          ],
+          "gaps": [],
+          "explanation": "承诺内容窗口 {\"base\":\"b1\",\"from\":8,\"to\":9} 由已发剪辑 clip-s-unified-b1@v1 完整覆盖（含观众实领凭证）。 终端实际显示时段：left:9-12(archive/b1)；right:11-13(live/b2/旧回显失效)；left:12-16(archive/b1)；left:12-16(archive/b1)；right:13-14(archive/b1/旧回显失效)；right:13-14(archive/b1/旧回显失效)。 其中 3 段来自已被拿走设备的旧回显，不能单独确认归档，需以观众实领/他屏/剪辑快照佐证。"
+        },
+        "readyComparison": true,
+        "status": "handed-over",
+        "disposition": "accepted-complete-comparison",
+        "deferReason": null,
+        "lateAdditions": [
+          {
+            "frameId": "s-late-live-L1",
+            "at": 16,
+            "base": "b1",
+            "seq": 99,
+            "added": "晚到实况补出 t=9 左轨风速 3.9 m/s 的校对读数；指明 clip-s-unified-b1 已补更正注记",
+            "clipId": "clip-s-unified-b1",
+            "annotationId": "note_dc8d9176c31a",
+            "effect": "只增加校对说明与补注，不覆盖已发布回放、当前展台或同一时间参考"
+          }
+        ],
+        "handover": {
+          "receiptId": "rcp_d8a87b313699",
+          "packageId": "arch-s-unified",
+          "showId": "s",
+          "at": 16,
+          "by": "archive-desk",
+          "disposition": "accepted-complete-comparison",
+          "breakpointsRetained": 5,
+          "digest": "708ec7991661e8ff"
+        },
+        "digest": "708ec7991661e8ff",
+        "note": null,
+        "acceptedAt": 16,
+        "acceptedBy": "archive-desk"
+      },
+      {
+        "id": "arch-s-live-b2-attempt",
+        "showId": "s",
+        "title": "s 场 b2 多屏实况对照尝试（条件未齐）",
+        "createdAt": 16,
+        "updatedAt": 16,
+        "promise": {
+          "content": {
+            "base": "b2",
+            "from": 10,
+            "to": 14
+          },
+          "airWindow": [
+            11,
+            14
+          ],
+          "views": [
+            "diff"
+          ]
+        },
+        "clipIds": [
+          "clip-s-conflict-mixed"
+        ],
+        "clipEvidence": [
+          {
+            "clipId": "clip-s-conflict-mixed",
+            "title": "冲突窗口：左 b1 旧帧 + 右 b2 新基准（不得绘制）",
+            "mode": "live",
+            "label": "实况（合成观测盒）",
+            "base": null,
+            "range": {
+              "from": 8,
+              "to": 10
+            },
+            "status": "delayed",
+            "currentVersion": 0,
+            "claims": [],
+            "annotations": 0,
+            "comparison": {
+              "status": "blocked",
+              "base": "b1|b2",
+              "pairedCount": 0,
+              "canDrawChange": false,
+              "reasons": [
+                {
+                  "code": "BASE_MISMATCH",
+                  "message": "各轨时间基准不一致（b1、b2）：不能用新基准坐标绘制旧基准帧，更不能把回放旧帧标成实时",
+                  "bases": [
+                    "b1",
+                    "b2"
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "displayedIntervals": [
+          {
+            "id": "iv-p1",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "p1",
+            "rack": "s/left（资料挂载）",
+            "start": 9,
+            "end": 12,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-p3",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "p3",
+            "rack": "s/right（资料挂载）",
+            "start": 11,
+            "end": 13,
+            "source": "live",
+            "base": "b2",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "live",
+            "origin": "material",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          },
+          {
+            "id": "iv-p4",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "p4",
+            "rack": "s/left（资料挂载）",
+            "start": 12,
+            "end": 16,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-rep_8ecb38886517",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "rep_8ecb38886517",
+            "rack": "s/left（资料挂载）",
+            "start": 12,
+            "end": 16,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": "pkg-s-replay-b1",
+            "temporary": false,
+            "mode": "replay",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-p5",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "p5",
+            "rack": "s/right（资料挂载）",
+            "start": 13,
+            "end": 14,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          },
+          {
+            "id": "iv-rep_c1764ce92ec5",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_c1764ce92ec5",
+            "rack": "s/right（资料挂载）",
+            "start": 13,
+            "end": 14,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": "pkg-s-replay-b1",
+            "temporary": false,
+            "mode": "replay",
+            "origin": "command",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          }
+        ],
+        "breakpoints": [
+          {
+            "at": 10,
+            "type": "reference-boundary",
+            "detail": "b1 参考有效期止于 10，b2 自 10 起；历史原点改变后同数值不可拼"
+          },
+          {
+            "at": 11,
+            "type": "baseline-switch",
+            "screen": "right",
+            "detail": "右屏 PR 已显示 live/b2（p3），左屏 PL 仍为 b1 回放"
+          },
+          {
+            "at": 12,
+            "type": "mixed-base-block",
+            "detail": "对比屏拒绝混基绘制；clip-s-conflict-mixed 查明缺轨后延迟未发"
+          },
+          {
+            "at": 13,
+            "type": "display-switch",
+            "screen": "right",
+            "from": {
+              "asset": "PR",
+              "source": "live",
+              "base": "b2",
+              "mode": "live"
+            },
+            "to": {
+              "asset": "PR",
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay"
+            },
+            "detail": "right 屏在 t=13 从 live/b2/PR 切到 archive/b1/PR"
+          },
+          {
+            "at": 14,
+            "type": "device-takeover",
+            "screen": null,
+            "assetId": "PR",
+            "detail": "播放机 PR 于 t=14 被 z 实际拿走（架位 流动展位 z·右架（合成 RACK-Z-R），片源 z-pack-pr），旧回显对本场归档失效"
+          },
+          {
+            "at": 14,
+            "type": "device-takeover",
+            "assetId": "PR",
+            "detail": "PR 被 z 流动场实际拿走，b2 多屏实况彻底失去右屏设备"
+          }
+        ],
+        "coverage": {
+          "promisedContent": {
+            "base": "b2",
+            "from": 10,
+            "to": 14
+          },
+          "promisedAirWindow": [
+            11,
+            14
+          ],
+          "promisedViews": [
+            "diff"
+          ],
+          "clipCoverage": [
+            {
+              "clipId": "clip-s-conflict-mixed",
+              "status": "delayed",
+              "version": 0,
+              "range": {
+                "from": 8,
+                "to": 10
+              },
+              "base": null,
+              "ready": false,
+              "claims": []
+            }
+          ],
+          "displayedIntervals": [
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 9,
+              "end": 12,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 11,
+              "end": 13,
+              "source": "live",
+              "base": "b2",
+              "mode": "live",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            },
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 12,
+              "end": 16,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 12,
+              "end": 16,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 13,
+              "end": 14,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 13,
+              "end": 14,
+              "source": "archive",
+              "base": "b1",
+              "mode": "replay",
+              "archiveUsable": false,
+              "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+            }
+          ],
+          "usableDisplayCount": 3,
+          "staleEchoCount": 3,
+          "claimedClipCount": 0,
+          "contentCovered": [],
+          "gaps": [
+            {
+              "axis": "content",
+              "promise": {
+                "base": "b2",
+                "from": 10,
+                "to": 14
+              },
+              "reason": "没有已发出且覆盖承诺内容窗口的同基准剪辑"
+            }
+          ],
+          "explanation": "承诺内容窗口 {\"base\":\"b2\",\"from\":10,\"to\":14} 尚无已发同基准剪辑覆盖，对应段落只能延后或改走统一回放。 终端实际显示时段：left:9-12(archive/b1)；right:11-13(live/b2/旧回显失效)；left:12-16(archive/b1)；left:12-16(archive/b1)；right:13-14(archive/b1/旧回显失效)；right:13-14(archive/b1/旧回显失效)。 其中 3 段来自已被拿走设备的旧回显，不能单独确认归档，需以观众实领/他屏/剪辑快照佐证。 缺口：没有已发出且覆盖承诺内容窗口的同基准剪辑。"
+        },
+        "readyComparison": false,
+        "status": "handed-over",
+        "disposition": "deferred-with-breakpoints",
+        "deferReason": "b2 同基多屏实况未达成：左屏 PL 的 b2 整包仅 loaded（p2）从未实际切换；右屏 PR 在 t=14 被 z 场拿走，旧回显失效；混基剪辑已延迟未发。保留实际断点，不把同序号/大序号来件当作覆盖。",
+        "lateAdditions": [],
+        "handover": {
+          "receiptId": "rcp_0118de4ac915",
+          "packageId": "arch-s-live-b2-attempt",
+          "showId": "s",
+          "at": 16,
+          "by": "archive-desk",
+          "disposition": "deferred-with-breakpoints",
+          "breakpointsRetained": 6,
+          "digest": "30ea4756f600e22c"
+        },
+        "digest": "30ea4756f600e22c",
+        "note": null,
+        "deferredAt": 16
+      },
+      {
+        "id": "arch-m2-d2-live",
+        "showId": "m2",
+        "title": "m2 动态新展位 d2 完整对照归档",
+        "createdAt": 40,
+        "updatedAt": 41,
+        "promise": {
+          "content": {
+            "base": "d2",
+            "from": 10,
+            "to": 16
+          },
+          "airWindow": [
+            30,
+            39
+          ],
+          "views": [
+            "m2-diff",
+            "m2-single-left"
+          ]
+        },
+        "clipIds": [
+          "clip_251823c31298",
+          "clip_4e9c9a07b73b"
+        ],
+        "clipEvidence": [
+          {
+            "clipId": "clip_251823c31298",
+            "title": "m2 动态新场·d2 风速↔温度变化对照（合成实况）",
+            "mode": "live",
+            "label": "实况（合成观测盒；资料全部为合成数据）",
+            "base": "d2",
+            "range": {
+              "from": 10,
+              "to": 16
+            },
+            "status": "claimed",
+            "currentVersion": 1,
+            "claims": [
+              {
+                "ticketId": "tk-m2-diff",
+                "audienceId": "aud-m2-live",
+                "at": 38,
+                "version": 1
+              }
+            ],
+            "annotations": 0,
+            "comparison": {
+              "status": "ready",
+              "base": "d2",
+              "pairedCount": 4,
+              "canDrawChange": true,
+              "reasons": []
+            }
+          },
+          {
+            "clipId": "clip_4e9c9a07b73b",
+            "title": "m2 独立历史·d1 左轨风速（不暗示与 d2 右轨同刻）",
+            "mode": "independent",
+            "label": "独立历史视图（单轨，不暗示与他侧同刻）",
+            "base": "d1",
+            "range": {
+              "from": 0,
+              "to": 8
+            },
+            "status": "claimed",
+            "currentVersion": 1,
+            "claims": [
+              {
+                "ticketId": "tk-m2-hist",
+                "audienceId": "aud-m2-hist",
+                "at": 33,
+                "version": 1
+              }
+            ],
+            "annotations": 0,
+            "comparison": {
+              "status": "ready",
+              "base": "d1",
+              "pairedCount": 5,
+              "canDrawChange": true,
+              "reasons": []
+            }
+          }
+        ],
+        "displayedIntervals": [
+          {
+            "id": "iv-m2-pr-visible",
+            "showId": "m2",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "m2-pr-visible",
+            "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+            "start": 30,
+            "end": 36,
+            "source": "live",
+            "base": "d2",
+            "trackId": "d-right",
+            "packageId": "pack-m2-d2-track",
+            "temporary": false,
+            "mode": "live",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-rep_d70df12ed562",
+            "showId": "m2",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "rep_d70df12ed562",
+            "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+            "start": 34,
+            "end": 35,
+            "source": "live",
+            "base": "d2",
+            "trackId": null,
+            "packageId": "pack-m2-d2-whole-v1",
+            "temporary": false,
+            "mode": "live",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-rep_84db1e817a78",
+            "showId": "m2",
+            "screen": "left",
+            "assetId": "PL2",
+            "reportId": "rep_84db1e817a78",
+            "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+            "start": 36,
+            "end": 40,
+            "source": "live",
+            "base": "d2",
+            "trackId": null,
+            "packageId": "pack-m2-d2-whole-v2",
+            "temporary": false,
+            "mode": "live",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          {
+            "id": "iv-rep_ce0f93691f6b",
+            "showId": "m2",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_ce0f93691f6b",
+            "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+            "start": 36,
+            "end": 40,
+            "source": "live",
+            "base": "d2",
+            "trackId": "d-right",
+            "packageId": null,
+            "temporary": true,
+            "mode": "live",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          }
+        ],
+        "breakpoints": [
+          {
+            "at": 36,
+            "type": "display-switch",
+            "screen": "left",
+            "from": {
+              "asset": "PL",
+              "source": "live",
+              "base": "d2",
+              "mode": "live"
+            },
+            "to": {
+              "asset": "PL2",
+              "source": "live",
+              "base": "d2",
+              "mode": "live"
+            },
+            "detail": "left 屏在 t=36 从 live/d2/PL 切到 live/d2/PL2"
+          }
+        ],
+        "coverage": {
+          "promisedContent": {
+            "base": "d2",
+            "from": 10,
+            "to": 16
+          },
+          "promisedAirWindow": [
+            30,
+            39
+          ],
+          "promisedViews": [
+            "m2-diff",
+            "m2-single-left"
+          ],
+          "clipCoverage": [
+            {
+              "clipId": "clip_251823c31298",
+              "status": "claimed",
+              "version": 1,
+              "range": {
+                "from": 10,
+                "to": 16
+              },
+              "base": "d2",
+              "ready": true,
+              "claims": [
+                "tk-m2-diff"
+              ]
+            },
+            {
+              "clipId": "clip_4e9c9a07b73b",
+              "status": "claimed",
+              "version": 1,
+              "range": {
+                "from": 0,
+                "to": 8
+              },
+              "base": "d1",
+              "ready": true,
+              "claims": [
+                "tk-m2-hist"
+              ]
+            }
+          ],
+          "displayedIntervals": [
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 30,
+              "end": 36,
+              "source": "live",
+              "base": "d2",
+              "mode": "live",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "left",
+              "assetId": "PL",
+              "start": 34,
+              "end": 35,
+              "source": "live",
+              "base": "d2",
+              "mode": "live",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "left",
+              "assetId": "PL2",
+              "start": 36,
+              "end": 40,
+              "source": "live",
+              "base": "d2",
+              "mode": "live",
+              "archiveUsable": true,
+              "staleReason": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "start": 36,
+              "end": 40,
+              "source": "live",
+              "base": "d2",
+              "mode": "live",
+              "archiveUsable": true,
+              "staleReason": null
+            }
+          ],
+          "usableDisplayCount": 4,
+          "staleEchoCount": 0,
+          "claimedClipCount": 2,
+          "contentCovered": [
+            {
+              "clipId": "clip_251823c31298",
+              "version": 1,
+              "range": {
+                "from": 10,
+                "to": 16
+              },
+              "claimed": true
+            }
+          ],
+          "gaps": [],
+          "explanation": "承诺内容窗口 {\"base\":\"d2\",\"from\":10,\"to\":16} 由已发剪辑 clip_251823c31298@v1 完整覆盖（含观众实领凭证）。 终端实际显示时段：right:30-36(live/d2)；left:34-35(live/d2)；left:36-40(live/d2)；right:36-40(live/d2)。"
+        },
+        "readyComparison": true,
+        "status": "handed-over",
+        "disposition": "accepted-complete-comparison",
+        "deferReason": null,
+        "lateAdditions": [],
+        "handover": {
+          "receiptId": "rcp_85bfdf2952fe",
+          "packageId": "arch-m2-d2-live",
+          "showId": "m2",
+          "at": 41,
+          "by": "archive-desk",
+          "disposition": "accepted-complete-comparison",
+          "breakpointsRetained": 1,
+          "digest": "6bb2a355cbcb7021"
+        },
+        "digest": "6bb2a355cbcb7021",
+        "note": null,
+        "acceptedAt": 41,
+        "acceptedBy": "archive-desk"
+      }
+    ]
+  },
+  "store": {
+    "frames": [
+      {
+        "id": "m1",
+        "box": "L",
+        "boot": "a",
+        "seq": 8,
+        "source": "live",
+        "at": 8,
+        "base": null,
+        "capture": null,
+        "protocol": "legacy",
+        "metric": null,
+        "value": null,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "m2",
+        "box": "H",
+        "boot": "x",
+        "seq": 8,
+        "source": "archive",
+        "at": 8,
+        "base": null,
+        "capture": null,
+        "protocol": "legacy",
+        "metric": null,
+        "value": null,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "m3",
+        "box": "N",
+        "boot": "q",
+        "seq": 1,
+        "source": "live",
+        "at": 10,
+        "base": "b2",
+        "capture": "c2",
+        "protocol": "modern",
+        "metric": null,
+        "value": null,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "m4",
+        "box": "H",
+        "boot": "x",
+        "seq": 9,
+        "source": "archive",
+        "at": 9,
+        "base": "b1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": null,
+        "value": null,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "m5",
+        "box": "H2",
+        "boot": "y",
+        "seq": 4,
+        "source": "archive",
+        "at": 9,
+        "base": "b1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": null,
+        "value": null,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl1-0",
+        "box": "DB-L",
+        "boot": "dl-old",
+        "seq": 1,
+        "source": "archive",
+        "at": 0,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 2.1,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr1-0",
+        "box": "DB-R",
+        "boot": "dr-old",
+        "seq": 1,
+        "source": "archive",
+        "at": 0,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "temperature",
+        "value": 18.2,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl1-2",
+        "box": "DB-L",
+        "boot": "dl-old",
+        "seq": 2,
+        "source": "archive",
+        "at": 2,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 2.6,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr1-2",
+        "box": "DB-R",
+        "boot": "dr-old",
+        "seq": 2,
+        "source": "archive",
+        "at": 2,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "temperature",
+        "value": 18.5,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl1-4",
+        "box": "DB-L",
+        "boot": "dl-old",
+        "seq": 3,
+        "source": "archive",
+        "at": 4,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 3.1,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr1-4",
+        "box": "DB-R",
+        "boot": "dr-old",
+        "seq": 3,
+        "source": "archive",
+        "at": 4,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "temperature",
+        "value": 18.9,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl1-6",
+        "box": "DB-L",
+        "boot": "dl-old",
+        "seq": 4,
+        "source": "archive",
+        "at": 6,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 2.8,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr1-6",
+        "box": "DB-R",
+        "boot": "dr-old",
+        "seq": 4,
+        "source": "archive",
+        "at": 6,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "temperature",
+        "value": 19.1,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl1-8",
+        "box": "DB-L",
+        "boot": "dl-old",
+        "seq": 5,
+        "source": "archive",
+        "at": 8,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 3.4,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr1-8",
+        "box": "DB-R",
+        "boot": "dr-old",
+        "seq": 5,
+        "source": "archive",
+        "at": 8,
+        "base": "d1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "temperature",
+        "value": 19,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl2-1",
+        "box": "DB-L",
+        "boot": "dl-new",
+        "seq": 1,
+        "source": "live",
+        "at": 10,
+        "base": "d2",
+        "capture": "dl-boundary-old",
+        "protocol": "modern",
+        "metric": "windSpeed",
+        "value": 3,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr2-1",
+        "box": "DB-R",
+        "boot": "dr-new",
+        "seq": 1,
+        "source": "live",
+        "at": 10,
+        "base": "d2",
+        "capture": "dr-boundary-old",
+        "protocol": "modern",
+        "metric": "temperature",
+        "value": 19.4,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl2-2",
+        "box": "DB-L",
+        "boot": "dl-new",
+        "seq": 2,
+        "source": "live",
+        "at": 12,
+        "base": "d2",
+        "capture": "dl2-1",
+        "protocol": "modern",
+        "metric": "windSpeed",
+        "value": 3.6,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr2-2",
+        "box": "DB-R",
+        "boot": "dr-new",
+        "seq": 2,
+        "source": "live",
+        "at": 12,
+        "base": "d2",
+        "capture": "dr2-1",
+        "protocol": "modern",
+        "metric": "temperature",
+        "value": 19.8,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl2-3",
+        "box": "DB-L",
+        "boot": "dl-new",
+        "seq": 3,
+        "source": "live",
+        "at": 14,
+        "base": "d2",
+        "capture": "dl2-2",
+        "protocol": "modern",
+        "metric": "windSpeed",
+        "value": 4.1,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr2-3",
+        "box": "DB-R",
+        "boot": "dr-new",
+        "seq": 3,
+        "source": "live",
+        "at": 14,
+        "base": "d2",
+        "capture": "dr2-2",
+        "protocol": "modern",
+        "metric": "temperature",
+        "value": 20.2,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dl2-4",
+        "box": "DB-L",
+        "boot": "dl-new",
+        "seq": 4,
+        "source": "live",
+        "at": 16,
+        "base": "d2",
+        "capture": "dl2-3",
+        "protocol": "modern",
+        "metric": "windSpeed",
+        "value": 3.8,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "dr2-4",
+        "box": "DB-R",
+        "boot": "dr-new",
+        "seq": 4,
+        "source": "live",
+        "at": 16,
+        "base": "d2",
+        "capture": "dr2-3",
+        "protocol": "modern",
+        "metric": "temperature",
+        "value": 20,
+        "readings": null,
+        "arrivedAt": null,
+        "late": false,
+        "lateLinkedRange": null
+      },
+      {
+        "id": "s-late-live-L1",
+        "box": "L",
+        "boot": "a",
+        "seq": 99,
+        "source": "live",
+        "at": 9,
+        "base": "b1",
+        "capture": null,
+        "protocol": "legacy",
+        "metric": "windSpeed",
+        "value": 3.9,
+        "readings": null,
+        "arrivedAt": 16,
+        "late": true,
+        "lateLinkedRange": {
+          "base": "b1",
+          "from": 8,
+          "to": 9,
+          "refType": "clip",
+          "refId": "clip-s-unified-b1",
+          "sealedAt": 13
+        }
+      }
+    ],
+    "lateProofs": [
+      {
+        "frameId": "s-late-live-L1",
+        "box": "L",
+        "boot": "a",
+        "seq": 99,
+        "source": "live",
+        "at": 9,
+        "base": "b1",
+        "metric": "windSpeed",
+        "value": 3.9,
+        "arrivedAt": 16,
+        "linkedRange": {
+          "base": "b1",
+          "from": 8,
+          "to": 9,
+          "refType": "clip",
+          "refId": "clip-s-unified-b1",
+          "sealedAt": 13
+        },
+        "role": "historical-proofreading",
+        "note": "晚到实时片段仅作历史校对，不覆盖有效回放、当前展台或同一时间参考"
+      }
+    ],
+    "closedRanges": [
+      {
+        "base": "b1",
+        "from": 8,
+        "to": 9,
+        "refType": "clip",
+        "refId": "clip-s-unified-b1",
+        "sealedAt": 13
+      },
+      {
+        "base": "d1",
+        "from": 0,
+        "to": 8,
+        "refType": "clip",
+        "refId": "clip_4e9c9a07b73b",
+        "sealedAt": 32
+      },
+      {
+        "base": "d2",
+        "from": 10,
+        "to": 16,
+        "refType": "clip",
+        "refId": "clip_251823c31298",
+        "sealedAt": 37
+      }
+    ]
+  },
+  "journal": [
+    {
+      "seq": 1,
+      "at": 0,
+      "type": "material.loaded",
+      "source": "/workspace/inputs.json",
+      "counts": {
+        "references": 2,
+        "assets": 2,
+        "boxConfigs": 2,
+        "tracks": 2,
+        "views": 2,
+        "projects": 2,
+        "mounts": 3,
+        "reports": 5,
+        "frames": 5,
+        "tickets": 1,
+        "clips": 1
+      },
+      "warnings": 0
+    },
+    {
+      "seq": 2,
+      "at": 0,
+      "type": "material.loaded",
+      "source": "inputs.json",
+      "counts": {
+        "references": 2,
+        "assets": 2,
+        "boxConfigs": 2,
+        "tracks": 2,
+        "views": 2,
+        "projects": 1,
+        "mounts": 3,
+        "reports": 5,
+        "frames": 0,
+        "tickets": 1,
+        "clips": 1
+      },
+      "warnings": 0
+    },
+    {
+      "seq": 3,
+      "at": 12,
+      "type": "screen.adopted-reports",
+      "showId": "s",
+      "screens": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "seq": 4,
+      "at": 12,
+      "type": "clip.created",
+      "clipId": "clip-s-conflict-mixed",
+      "showId": "s",
+      "viewId": "diff"
+    },
+    {
+      "seq": 5,
+      "at": 12,
+      "type": "player.package-loaded",
+      "assetId": "PL",
+      "packageId": "pkg-s-replay-b1",
+      "reportId": "rep_51db03fd5db6"
+    },
+    {
+      "seq": 6,
+      "at": 12,
+      "type": "player.package-switched",
+      "assetId": "PL",
+      "packageId": "pkg-s-replay-b1",
+      "reportId": "rep_8ecb38886517"
+    },
+    {
+      "seq": 7,
+      "at": 13,
+      "type": "player.package-loaded",
+      "assetId": "PR",
+      "packageId": "pkg-s-replay-b1",
+      "reportId": "rep_73ac1b297897"
+    },
+    {
+      "seq": 8,
+      "at": 13,
+      "type": "player.package-switched",
+      "assetId": "PR",
+      "packageId": "pkg-s-replay-b1",
+      "reportId": "rep_c1764ce92ec5"
+    },
+    {
+      "seq": 9,
+      "at": 13,
+      "type": "screen.adopted-reports",
+      "showId": "s",
+      "screens": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "seq": 10,
+      "at": 13,
+      "type": "clip.created",
+      "clipId": "clip-s-unified-b1",
+      "showId": "s",
+      "viewId": "diff"
+    },
+    {
+      "seq": 11,
+      "at": 13,
+      "type": "clip.evaluated",
+      "clipId": "clip-s-unified-b1",
+      "status": "ready",
+      "paired": 1
+    },
+    {
+      "seq": 12,
+      "at": 13,
+      "type": "clip.published",
+      "clipId": "clip-s-unified-b1",
+      "version": 1,
+      "sentTo": [
+        "hall-audience"
+      ]
+    },
+    {
+      "seq": 13,
+      "at": 13,
+      "type": "audience.claimed",
+      "ticketId": "tk-s-replay-1",
+      "clipId": "clip-s-unified-b1",
+      "version": 1
+    },
+    {
+      "seq": 14,
+      "at": 14,
+      "type": "device.takeover",
+      "id": "take_3c481a2dc1fb",
+      "assetId": "PR",
+      "byShowId": "z",
+      "fromShowId": "s",
+      "rack": "流动展位 z·右架（合成 RACK-Z-R）",
+      "source": "z-pack-pr"
+    },
+    {
+      "seq": 15,
+      "at": 15,
+      "type": "player.package-loaded",
+      "assetId": "PR",
+      "packageId": "pkg-z-show",
+      "reportId": "rep_765711042870"
+    },
+    {
+      "seq": 16,
+      "at": 15,
+      "type": "player.package-switched",
+      "assetId": "PR",
+      "packageId": "pkg-z-show",
+      "reportId": "rep_ff9e6eb0c2fc"
+    },
+    {
+      "seq": 17,
+      "at": 15,
+      "type": "show.prepare-next",
+      "currentShowId": "s",
+      "nextShowId": "m2",
+      "prevStillOpen": true,
+      "openBlockers": [
+        "ARCHIVE_NOT_HANDED",
+        "LIVE_NOT_CONFIRMED"
+      ]
+    },
+    {
+      "seq": 18,
+      "at": 15,
+      "type": "material.loaded",
+      "source": "materials/dynamic-booth.json",
+      "counts": {
+        "references": 2,
+        "assets": 3,
+        "boxConfigs": 4,
+        "tracks": 2,
+        "views": 2,
+        "projects": 0,
+        "mounts": 3,
+        "reports": 3,
+        "frames": 18,
+        "tickets": 0,
+        "clips": 0
+      },
+      "warnings": 0
+    },
+    {
+      "seq": 19,
+      "at": 16,
+      "type": "frame.ingested",
+      "id": "s-late-live-L1",
+      "late": true,
+      "duplicate": false
+    },
+    {
+      "seq": 20,
+      "at": 16,
+      "type": "clip.corrected",
+      "clipId": "clip-s-unified-b1",
+      "noteId": "note_dc8d9176c31a",
+      "newVersion": null
+    },
+    {
+      "seq": 21,
+      "at": 16,
+      "type": "archive.built",
+      "packageId": "arch-s-unified",
+      "showId": "s",
+      "ready": true,
+      "breakpoints": 5
+    },
+    {
+      "seq": 22,
+      "at": 16,
+      "type": "archive.accepted",
+      "packageId": "arch-s-unified",
+      "by": "archive-desk"
+    },
+    {
+      "seq": 23,
+      "at": 16,
+      "type": "archive.late-addition",
+      "packageId": "arch-s-unified",
+      "frameId": "s-late-live-L1",
+      "clipId": "clip-s-unified-b1",
+      "annotationId": "note_dc8d9176c31a"
+    },
+    {
+      "seq": 24,
+      "at": 16,
+      "type": "archive.handovered",
+      "packageId": "arch-s-unified",
+      "receiptId": "rcp_d8a87b313699",
+      "disposition": "accepted-complete-comparison"
+    },
+    {
+      "seq": 25,
+      "at": 16,
+      "type": "archive.built",
+      "packageId": "arch-s-live-b2-attempt",
+      "showId": "s",
+      "ready": false,
+      "breakpoints": 2
+    },
+    {
+      "seq": 26,
+      "at": 16,
+      "type": "archive.deferred",
+      "packageId": "arch-s-live-b2-attempt",
+      "reason": "b2 同基多屏实况未达成：左屏 PL 的 b2 整包仅 loaded（p2）从未实际切换；右屏 PR 在 t=14 被 z 场拿走，旧回显失效；混基剪辑已延迟未发。保留实际断点，不把同序号/大序号来件当作覆盖。",
+      "breakpoints": 6
+    },
+    {
+      "seq": 27,
+      "at": 16,
+      "type": "archive.handovered",
+      "packageId": "arch-s-live-b2-attempt",
+      "receiptId": "rcp_0118de4ac915",
+      "disposition": "deferred-with-breakpoints"
+    },
+    {
+      "seq": 28,
+      "at": 17,
+      "type": "show.completed",
+      "showId": "s",
+      "endAt": 17,
+      "attestation": "replay-final",
+      "archive": [
+        "arch-s-unified",
+        "arch-s-live-b2-attempt"
+      ]
+    },
+    {
+      "seq": 29,
+      "at": 30,
+      "type": "show.started",
+      "showId": "m2"
+    },
+    {
+      "seq": 30,
+      "at": 31,
+      "type": "reference.exchanged",
+      "showId": "m2",
+      "from": "d1",
+      "to": "d2"
+    },
+    {
+      "seq": 31,
+      "at": 32,
+      "type": "view.history-saved",
+      "viewId": "hview_8aff3cbc8e64",
+      "showId": "m2",
+      "base": "d1",
+      "tracks": [
+        "d-left"
+      ]
+    },
+    {
+      "seq": 32,
+      "at": 32,
+      "type": "clip.created",
+      "clipId": "clip_4e9c9a07b73b",
+      "showId": "m2",
+      "viewId": "m2-single-left"
+    },
+    {
+      "seq": 33,
+      "at": 32,
+      "type": "clip.evaluated",
+      "clipId": "clip_4e9c9a07b73b",
+      "status": "ready",
+      "paired": 5
+    },
+    {
+      "seq": 34,
+      "at": 32,
+      "type": "clip.published",
+      "clipId": "clip_4e9c9a07b73b",
+      "version": 1,
+      "sentTo": []
+    },
+    {
+      "seq": 35,
+      "at": 33,
+      "type": "audience.claimed",
+      "ticketId": "tk-m2-hist",
+      "clipId": "clip_4e9c9a07b73b",
+      "version": 1
+    },
+    {
+      "seq": 36,
+      "at": 34,
+      "type": "player.package-switched",
+      "assetId": "PL",
+      "packageId": "pack-m2-d2-whole-v1",
+      "reportId": "rep_d70df12ed562"
+    },
+    {
+      "seq": 37,
+      "at": 35,
+      "type": "display.replaced",
+      "id": "repl_3194e83a9ddd",
+      "showId": "m2",
+      "screen": "left",
+      "oldAssetId": "PL",
+      "newAssetId": "PL2",
+      "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+      "source": "pack-m2-d2-whole-v2"
+    },
+    {
+      "seq": 38,
+      "at": 35,
+      "type": "player.package-loaded",
+      "assetId": "PL2",
+      "packageId": "pack-m2-d2-whole-v2",
+      "reportId": "rep_2558f8696a1e"
+    },
+    {
+      "seq": 39,
+      "at": 36,
+      "type": "player.package-switched",
+      "assetId": "PL2",
+      "packageId": "pack-m2-d2-whole-v2",
+      "reportId": "rep_84db1e817a78"
+    },
+    {
+      "seq": 40,
+      "at": 36,
+      "type": "player.track-switched",
+      "assetId": "PR",
+      "trackId": "d-right",
+      "reportId": "rep_ce0f93691f6b",
+      "temporary": true
+    },
+    {
+      "seq": 41,
+      "at": 36,
+      "type": "screen.set",
+      "showId": "m2",
+      "screen": "left",
+      "mode": "live",
+      "base": "d2"
+    },
+    {
+      "seq": 42,
+      "at": 36,
+      "type": "screen.set",
+      "showId": "m2",
+      "screen": "right",
+      "mode": "live",
+      "base": "d2"
+    },
+    {
+      "seq": 43,
+      "at": 37,
+      "type": "clip.created",
+      "clipId": "clip_251823c31298",
+      "showId": "m2",
+      "viewId": "m2-diff"
+    },
+    {
+      "seq": 44,
+      "at": 37,
+      "type": "clip.published",
+      "clipId": "clip_251823c31298",
+      "version": 1,
+      "sentTo": [
+        "aud-m2-hall"
+      ]
+    },
+    {
+      "seq": 45,
+      "at": 38,
+      "type": "audience.claimed",
+      "ticketId": "tk-m2-diff",
+      "clipId": "clip_251823c31298",
+      "version": 1
+    },
+    {
+      "seq": 46,
+      "at": 30,
+      "type": "show.live-confirm-rejected",
+      "showId": "m2",
+      "missing": [
+        {
+          "screen": "left",
+          "reason": "没有该屏匹配基准的真实 visible 实显（loaded 包不算）"
+        }
+      ]
+    },
+    {
+      "seq": 47,
+      "at": 30,
+      "type": "show.live-confirm-rejected",
+      "showId": "m2",
+      "missing": [
+        {
+          "screen": "left",
+          "reason": "没有该屏匹配基准的真实 visible 实显（loaded 包不算）"
+        }
+      ]
+    },
+    {
+      "seq": 48,
+      "at": 39,
+      "type": "show.live-confirmed",
+      "showId": "m2",
+      "screens": [
+        "left",
+        "right"
+      ],
+      "base": "d2"
+    },
+    {
+      "seq": 49,
+      "at": 40,
+      "type": "archive.built",
+      "packageId": "arch-m2-d2-live",
+      "showId": "m2",
+      "ready": true,
+      "breakpoints": 1
+    },
+    {
+      "seq": 50,
+      "at": 41,
+      "type": "archive.accepted",
+      "packageId": "arch-m2-d2-live",
+      "by": "archive-desk"
+    },
+    {
+      "seq": 51,
+      "at": 41,
+      "type": "archive.handovered",
+      "packageId": "arch-m2-d2-live",
+      "receiptId": "rcp_85bfdf2952fe",
+      "disposition": "accepted-complete-comparison"
+    },
+    {
+      "seq": 52,
+      "at": 42,
+      "type": "show.completed",
+      "showId": "m2",
+      "endAt": 42,
+      "attestation": null,
+      "archive": [
+        "arch-m2-d2-live"
+      ]
+    }
+  ],
+  "pullCursors": [],
+  "situations": {
+    "s": {
+      "showId": "s",
+      "at": 42,
+      "project": {
+        "id": "s",
+        "name": "展位项目 s",
+        "kind": "large",
+        "booth": {
+          "label": "合成展位（无真实位置）"
+        },
+        "views": [
+          "single",
+          "diff"
+        ],
+        "archiveRule": "same-base",
+        "viewerRule": "readable",
+        "status": "completed",
+        "livePlan": {
+          "screens": [
+            "left",
+            "right"
+          ],
+          "base": null
+        },
+        "liveConfirmation": null,
+        "referenceHistory": [],
+        "createdAt": 0,
+        "startedAt": 0,
+        "endAt": 17,
+        "completedAt": 17,
+        "attestation": {
+          "kind": "replay-final",
+          "note": "网络断开口径下以清楚标注的统一演示回放完成事实清楚对照并归档；PR 14 借出后仅余 PL 左屏独立内容，未声称多屏实时。",
+          "at": 17
+        },
+        "carriedFrom": null,
+        "nextPreparationId": "m2",
+        "preparationContext": null,
+        "notes": []
+      },
+      "screens": {
+        "left": {
+          "assignment": {
+            "showId": "s",
+            "screen": "left",
+            "mode": "replay",
+            "base": "b1",
+            "source": "archive",
+            "label": "演示回放（合成资料，非现场实时证据）",
+            "trackId": "left",
+            "clipId": null,
+            "sideTrackId": null,
+            "frameIds": null,
+            "range": null,
+            "evidenceReportId": "rep_8ecb38886517",
+            "assetId": "PL",
+            "updatedAt": 13
+          },
+          "report": {
+            "id": "rep_8ecb38886517",
+            "screen": "left",
+            "assetId": "PL",
+            "portable": false,
+            "kind": "visible",
+            "source": "archive",
+            "base": "b1",
+            "at": 12,
+            "packageId": "pkg-s-replay-b1",
+            "trackId": null,
+            "temporary": false,
+            "origin": "command",
+            "showId": "s"
+          },
+          "frames": [
+            {
+              "id": "m4",
+              "box": "H",
+              "boot": "x",
+              "seq": 9,
+              "source": "archive",
+              "at": 9,
+              "base": "b1",
+              "capture": null,
+              "protocol": "legacy",
+              "metric": null,
+              "value": null,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "m4",
+                "box": "H",
+                "boot": "x",
+                "seq": 9,
+                "source": "archive",
+                "base": "b1",
+                "at": 9
+              },
+              "late": false,
+              "lateLinkedRange": null
+            }
+          ],
+          "activeInterval": {
+            "id": "iv-p4",
+            "showId": "s",
+            "screen": "left",
+            "assetId": "PL",
+            "reportId": "p4",
+            "rack": "s/left（资料挂载）",
+            "start": 12,
+            "end": 17,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          "mountNow": []
+        },
+        "right": {
+          "assignment": {
+            "showId": "s",
+            "screen": "right",
+            "mode": "replay",
+            "base": "b1",
+            "source": "archive",
+            "label": "演示回放（合成资料，非现场实时证据）",
+            "trackId": "right",
+            "clipId": null,
+            "sideTrackId": null,
+            "frameIds": null,
+            "range": null,
+            "evidenceReportId": "rep_c1764ce92ec5",
+            "assetId": "PR",
+            "updatedAt": 13
+          },
+          "report": {
+            "id": "rep_c1764ce92ec5",
+            "screen": "right",
+            "assetId": "PR",
+            "portable": true,
+            "kind": "visible",
+            "source": "archive",
+            "base": "b1",
+            "at": 13,
+            "packageId": "pkg-s-replay-b1",
+            "trackId": null,
+            "temporary": false,
+            "origin": "command",
+            "showId": "s"
+          },
+          "frames": [
+            {
+              "id": "m5",
+              "box": "H2",
+              "boot": "y",
+              "seq": 4,
+              "source": "archive",
+              "at": 9,
+              "base": "b1",
+              "capture": null,
+              "protocol": "legacy",
+              "metric": null,
+              "value": null,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "m5",
+                "box": "H2",
+                "boot": "y",
+                "seq": 4,
+                "source": "archive",
+                "base": "b1",
+                "at": 9
+              },
+              "late": false,
+              "lateLinkedRange": null
+            }
+          ],
+          "activeInterval": {
+            "id": "iv-p5",
+            "showId": "s",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "p5",
+            "rack": "s/right（资料挂载）",
+            "start": 13,
+            "end": 14,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": null,
+            "temporary": false,
+            "mode": "replay",
+            "origin": "material",
+            "archiveUsable": false,
+            "staleReason": "设备 PR 已于 t=14 被 z 实际拿走，旧已载包/回显不能确认 s 归档片段"
+          },
+          "mountNow": []
+        }
+      },
+      "center": {
+        "viewId": "diff",
+        "mayDraw": true,
+        "canDrawChange": false,
+        "status": "ready",
+        "decision": {
+          "status": "ready",
+          "comparable": true,
+          "mayDraw": true,
+          "canDrawChange": false,
+          "base": "b1",
+          "commonValid": [
+            3,
+            10
+          ],
+          "pairs": [
+            {
+              "t": 9,
+              "delta": 0,
+              "left": {
+                "frameId": "m4",
+                "at": 9,
+                "value": null,
+                "metric": null,
+                "source": "archive",
+                "base": "b1"
+              },
+              "right": {
+                "frameId": "m5",
+                "at": 9,
+                "value": null,
+                "metric": null,
+                "source": "archive",
+                "base": "b1"
+              }
+            }
+          ],
+          "pairedCount": 1,
+          "reasons": [],
+          "missing": [],
+          "granularity": 1,
+          "tolerance": 1,
+          "window": [
+            9,
+            9
+          ]
+        },
+        "sides": [
+          {
+            "trackId": "left",
+            "baseId": "b1",
+            "frameCount": 1,
+            "declaredMode": "replay"
+          },
+          {
+            "trackId": "right",
+            "baseId": "b1",
+            "frameCount": 1,
+            "declaredMode": "replay"
+          }
+        ],
+        "renderPairs": [
+          {
+            "t": 9,
+            "delta": 0,
+            "left": {
+              "frameId": "m4",
+              "at": 9,
+              "value": null,
+              "metric": null,
+              "source": "archive",
+              "base": "b1"
+            },
+            "right": {
+              "frameId": "m5",
+              "at": 9,
+              "value": null,
+              "metric": null,
+              "source": "archive",
+              "base": "b1"
+            }
+          }
+        ],
+        "deniedReason": null
+      },
+      "independent": [
+        {
+          "viewId": "single",
+          "trackId": "left",
+          "status": "ready",
+          "comparable": true,
+          "mayDraw": true,
+          "canDrawChange": false,
+          "base": "b1",
+          "commonValid": [
+            3,
+            10
+          ],
+          "pairs": [
+            {
+              "t": 9,
+              "left": {
+                "frameId": "m4",
+                "at": 9,
+                "value": null,
+                "metric": null
+              },
+              "right": null
+            }
+          ],
+          "pairedCount": 1,
+          "reasons": [],
+          "missing": [],
+          "window": [
+            9,
+            9
+          ],
+          "label": "演示回放（合成资料，非现场实时证据）"
+        }
+      ],
+      "awaitingGroups": [],
+      "liveEvidence": {
+        "confirmed": false,
+        "evidence": [],
+        "missing": [
+          {
+            "screen": "left",
+            "reason": "没有该屏匹配基准的真实 visible 实显（loaded 包不算）"
+          },
+          {
+            "screen": "right",
+            "reason": "该屏设备在确认时刻不在本场架位"
+          }
+        ],
+        "requiredScreens": [
+          "left",
+          "right"
+        ]
+      },
+      "liveConfirmed": false,
+      "completionBlockers": [
+        {
+          "code": "SHOW_ALREADY_COMPLETED",
+          "message": "场次 s 已完成于 t=17"
+        }
+      ],
+      "archive": [
+        {
+          "id": "arch-s-unified",
+          "status": "handed-over",
+          "disposition": "accepted-complete-comparison",
+          "handover": "rcp_d8a87b313699",
+          "readyComparison": true,
+          "breakpoints": 5
+        },
+        {
+          "id": "arch-s-live-b2-attempt",
+          "status": "handed-over",
+          "disposition": "deferred-with-breakpoints",
+          "handover": "rcp_0118de4ac915",
+          "readyComparison": false,
+          "breakpoints": 6
+        }
+      ],
+      "clips": [
+        {
+          "id": "clip-from-ticket-t",
+          "title": "观众实领剪辑 t（single / b1）",
+          "status": "claimed",
+          "mode": "independent",
+          "base": "b1",
+          "range": {
+            "from": 9,
+            "to": 9
+          },
+          "version": 1,
+          "claims": 1,
+          "annotations": 0
+        },
+        {
+          "id": "clip-s-conflict-mixed",
+          "title": "冲突窗口：左 b1 旧帧 + 右 b2 新基准（不得绘制）",
+          "status": "delayed",
+          "mode": "live",
+          "base": null,
+          "range": {
+            "from": 8,
+            "to": 10
+          },
+          "version": 0,
+          "claims": 0,
+          "annotations": 0
+        },
+        {
+          "id": "clip-s-unified-b1",
+          "title": "s 场冲突段统一回放完整对照（b1）",
+          "status": "claimed",
+          "mode": "replay",
+          "base": "b1",
+          "range": {
+            "from": 8,
+            "to": 9
+          },
+          "version": 1,
+          "claims": 1,
+          "annotations": 1
+        }
+      ],
+      "savedViews": []
+    },
+    "z": {
+      "showId": "z",
+      "at": 42,
+      "project": {
+        "id": "z",
+        "name": "z（资料挂载场次）",
+        "kind": "mobile",
+        "booth": {
+          "label": "合成展位（无真实位置）"
+        },
+        "views": [],
+        "archiveRule": "same-base",
+        "viewerRule": "readable",
+        "status": "running",
+        "livePlan": {
+          "screens": [
+            "left",
+            "right"
+          ],
+          "base": null
+        },
+        "liveConfirmation": null,
+        "referenceHistory": [],
+        "createdAt": 14,
+        "startedAt": null,
+        "endAt": null,
+        "completedAt": null,
+        "attestation": null,
+        "carriedFrom": null,
+        "nextPreparationId": null,
+        "preparationContext": null,
+        "notes": []
+      },
+      "screens": {
+        "left": {
+          "assignment": null,
+          "report": null,
+          "frames": [],
+          "activeInterval": null,
+          "mountNow": []
+        },
+        "right": {
+          "assignment": null,
+          "report": {
+            "id": "rep_ff9e6eb0c2fc",
+            "screen": "right",
+            "assetId": "PR",
+            "portable": true,
+            "kind": "visible",
+            "source": "archive",
+            "base": "b1",
+            "at": 15,
+            "packageId": "pkg-z-show",
+            "trackId": null,
+            "temporary": false,
+            "origin": "command",
+            "showId": "z"
+          },
+          "frames": [],
+          "activeInterval": {
+            "id": "iv-rep_ff9e6eb0c2fc",
+            "showId": "z",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_ff9e6eb0c2fc",
+            "rack": "z/right（资料挂载）",
+            "start": 15,
+            "end": 21,
+            "source": "archive",
+            "base": "b1",
+            "trackId": null,
+            "packageId": "pkg-z-show",
+            "temporary": false,
+            "mode": "replay",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          "mountNow": []
+        }
+      },
+      "center": {
+        "viewId": "diff",
+        "mayDraw": false,
+        "canDrawChange": false,
+        "status": "waiting",
+        "decision": {
+          "status": "waiting",
+          "comparable": false,
+          "mayDraw": false,
+          "canDrawChange": false,
+          "base": "b1",
+          "commonValid": [
+            3,
+            10
+          ],
+          "pairs": [],
+          "pairedCount": 0,
+          "reasons": [
+            {
+              "code": "INSUFFICIENT_OVERLAP",
+              "message": "没有可比较的采样时刻"
+            }
+          ],
+          "missing": [
+            "left",
+            "right"
+          ]
+        },
+        "sides": [
+          {
+            "trackId": "left",
+            "baseId": null,
+            "frameCount": 0,
+            "declaredMode": "replay"
+          },
+          {
+            "trackId": "right",
+            "baseId": "b1",
+            "frameCount": 0,
+            "declaredMode": "replay"
+          }
+        ],
+        "renderPairs": [],
+        "deniedReason": "没有可比较的采样时刻"
+      },
+      "independent": [],
+      "awaitingGroups": [
+        {
+          "group": "combined:diff",
+          "kind": "combined-comparison",
+          "tracks": [
+            "left",
+            "right"
+          ],
+          "status": "waiting",
+          "waitingFor": [
+            "left",
+            "right"
+          ],
+          "reasons": [
+            {
+              "code": "INSUFFICIENT_OVERLAP",
+              "message": "没有可比较的采样时刻"
+            }
+          ],
+          "actionHint": "补齐缺轨 / 等待同基准采样交叠 / 登记参考有效期"
+        }
+      ],
+      "liveEvidence": {
+        "confirmed": false,
+        "evidence": [],
+        "missing": [
+          {
+            "screen": "left",
+            "reason": "没有该屏匹配基准的真实 visible 实显（loaded 包不算）"
+          },
+          {
+            "screen": "right",
+            "reason": "没有该屏匹配基准的真实 visible 实显（loaded 包不算）"
+          }
+        ],
+        "requiredScreens": [
+          "left",
+          "right"
+        ]
+      },
+      "liveConfirmed": false,
+      "completionBlockers": [
+        {
+          "code": "ARCHIVE_NOT_HANDED",
+          "message": "尚无归档端交接记录：需要归档方接受一段完整对照，或对冲突段做“延后并保留断点”的交接"
+        },
+        {
+          "code": "LIVE_NOT_CONFIRMED",
+          "message": "尚未收到 left、right 多屏真实实显；可先确认实况，或由编辑显式声明以清楚标注的统一回放收场（replay-final）",
+          "missing": [
+            "left",
+            "right"
+          ]
+        }
+      ],
+      "archive": [],
+      "clips": [],
+      "savedViews": []
+    },
+    "m2": {
+      "showId": "m2",
+      "at": 42,
+      "project": {
+        "id": "m2",
+        "name": "动态流动展位·合成新场",
+        "kind": "mobile",
+        "booth": {
+          "label": "合成展位（无真实位置）"
+        },
+        "views": [
+          "m2-single-left",
+          "m2-diff"
+        ],
+        "archiveRule": "same-base",
+        "viewerRule": "readable",
+        "status": "completed",
+        "livePlan": {
+          "screens": [
+            "left",
+            "right"
+          ],
+          "base": "d2"
+        },
+        "liveConfirmation": {
+          "confirmed": true,
+          "at": 39,
+          "base": "d2",
+          "evidence": [
+            {
+              "screen": "left",
+              "assetId": "PL2",
+              "reportId": "rep_84db1e817a78",
+              "at": 36,
+              "base": "d2",
+              "trackId": null
+            },
+            {
+              "screen": "right",
+              "assetId": "PR",
+              "reportId": "rep_ce0f93691f6b",
+              "at": 36,
+              "base": "d2",
+              "trackId": "d-right"
+            }
+          ],
+          "missing": []
+        },
+        "referenceHistory": [
+          {
+            "at": 31,
+            "from": "d1",
+            "to": "d2",
+            "reference": "d2"
+          }
+        ],
+        "createdAt": 15,
+        "startedAt": 30,
+        "endAt": 42,
+        "completedAt": 42,
+        "attestation": null,
+        "carriedFrom": "s",
+        "nextPreparationId": null,
+        "preparationContext": {
+          "preparedAt": 15,
+          "prevShowId": "s",
+          "prevStatus": "running",
+          "prevEndAt": null,
+          "prevLiveConfirmed": false,
+          "prevArchiveHanded": [],
+          "openBlockers": [
+            {
+              "code": "ARCHIVE_NOT_HANDED",
+              "message": "尚无归档端交接记录：需要归档方接受一段完整对照，或对冲突段做“延后并保留断点”的交接"
+            },
+            {
+              "code": "LIVE_NOT_CONFIRMED",
+              "message": "尚未收到 left、right 多屏真实实显；可先确认实况，或由编辑显式声明以清楚标注的统一回放收场（replay-final）",
+              "missing": [
+                "left",
+                "right"
+              ]
+            }
+          ],
+          "note": "下一场可先行准备；前一场的结束与归档结果不得由本操作代填"
+        },
+        "notes": []
+      },
+      "screens": {
+        "left": {
+          "assignment": {
+            "showId": "m2",
+            "screen": "left",
+            "mode": "live",
+            "base": "d2",
+            "source": "live",
+            "label": "实况（合成观测盒）",
+            "trackId": "d-left",
+            "clipId": null,
+            "sideTrackId": null,
+            "frameIds": [
+              "dl2-1",
+              "dl2-2",
+              "dl2-3",
+              "dl2-4"
+            ],
+            "range": null,
+            "updatedAt": 36
+          },
+          "report": {
+            "id": "rep_84db1e817a78",
+            "screen": "left",
+            "assetId": "PL2",
+            "portable": false,
+            "kind": "visible",
+            "source": "live",
+            "base": "d2",
+            "at": 36,
+            "packageId": "pack-m2-d2-whole-v2",
+            "trackId": null,
+            "temporary": false,
+            "origin": "command",
+            "showId": "m2"
+          },
+          "frames": [
+            {
+              "id": "dl2-1",
+              "box": "DB-L",
+              "boot": "dl-new",
+              "seq": 1,
+              "source": "live",
+              "at": 10,
+              "base": "d2",
+              "capture": "dl-boundary-old",
+              "protocol": "modern",
+              "metric": "windSpeed",
+              "value": 3,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dl2-1",
+                "box": "DB-L",
+                "boot": "dl-new",
+                "seq": 1,
+                "source": "live",
+                "capture": "dl-boundary-old",
+                "at": 10,
+                "base": "d2",
+                "metric": "windSpeed",
+                "value": 3
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dl2-2",
+              "box": "DB-L",
+              "boot": "dl-new",
+              "seq": 2,
+              "source": "live",
+              "at": 12,
+              "base": "d2",
+              "capture": "dl2-1",
+              "protocol": "modern",
+              "metric": "windSpeed",
+              "value": 3.6,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dl2-2",
+                "box": "DB-L",
+                "boot": "dl-new",
+                "seq": 2,
+                "source": "live",
+                "capture": "dl2-1",
+                "at": 12,
+                "base": "d2",
+                "metric": "windSpeed",
+                "value": 3.6
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dl2-3",
+              "box": "DB-L",
+              "boot": "dl-new",
+              "seq": 3,
+              "source": "live",
+              "at": 14,
+              "base": "d2",
+              "capture": "dl2-2",
+              "protocol": "modern",
+              "metric": "windSpeed",
+              "value": 4.1,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dl2-3",
+                "box": "DB-L",
+                "boot": "dl-new",
+                "seq": 3,
+                "source": "live",
+                "capture": "dl2-2",
+                "at": 14,
+                "base": "d2",
+                "metric": "windSpeed",
+                "value": 4.1
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dl2-4",
+              "box": "DB-L",
+              "boot": "dl-new",
+              "seq": 4,
+              "source": "live",
+              "at": 16,
+              "base": "d2",
+              "capture": "dl2-3",
+              "protocol": "modern",
+              "metric": "windSpeed",
+              "value": 3.8,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dl2-4",
+                "box": "DB-L",
+                "boot": "dl-new",
+                "seq": 4,
+                "source": "live",
+                "capture": "dl2-3",
+                "at": 16,
+                "base": "d2",
+                "metric": "windSpeed",
+                "value": 3.8
+              },
+              "late": false,
+              "lateLinkedRange": null
+            }
+          ],
+          "activeInterval": {
+            "id": "iv-rep_84db1e817a78",
+            "showId": "m2",
+            "screen": "left",
+            "assetId": "PL2",
+            "reportId": "rep_84db1e817a78",
+            "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+            "start": 36,
+            "end": 42,
+            "source": "live",
+            "base": "d2",
+            "trackId": null,
+            "packageId": "pack-m2-d2-whole-v2",
+            "temporary": false,
+            "mode": "live",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          "mountNow": [
+            {
+              "id": "m2-mount-pl2",
+              "showId": "m2",
+              "screen": "left",
+              "assetId": "PL2",
+              "rack": "流动展位·A1 左架（合成架位 RACK-M-A1）",
+              "span": [
+                35,
+                42
+              ],
+              "source": "pack-m2-d2-whole-v2",
+              "note": null
+            }
+          ]
+        },
+        "right": {
+          "assignment": {
+            "showId": "m2",
+            "screen": "right",
+            "mode": "live",
+            "base": "d2",
+            "source": "live",
+            "label": "实况（合成观测盒）",
+            "trackId": "d-right",
+            "clipId": null,
+            "sideTrackId": null,
+            "frameIds": [
+              "dr2-1",
+              "dr2-2",
+              "dr2-3",
+              "dr2-4"
+            ],
+            "range": null,
+            "updatedAt": 36
+          },
+          "report": {
+            "id": "rep_ce0f93691f6b",
+            "screen": "right",
+            "assetId": "PR",
+            "portable": true,
+            "kind": "visible",
+            "source": "live",
+            "base": "d2",
+            "at": 36,
+            "packageId": null,
+            "trackId": "d-right",
+            "temporary": true,
+            "origin": "command",
+            "showId": "m2"
+          },
+          "frames": [
+            {
+              "id": "dr2-1",
+              "box": "DB-R",
+              "boot": "dr-new",
+              "seq": 1,
+              "source": "live",
+              "at": 10,
+              "base": "d2",
+              "capture": "dr-boundary-old",
+              "protocol": "modern",
+              "metric": "temperature",
+              "value": 19.4,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dr2-1",
+                "box": "DB-R",
+                "boot": "dr-new",
+                "seq": 1,
+                "source": "live",
+                "capture": "dr-boundary-old",
+                "at": 10,
+                "base": "d2",
+                "metric": "temperature",
+                "value": 19.4
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dr2-2",
+              "box": "DB-R",
+              "boot": "dr-new",
+              "seq": 2,
+              "source": "live",
+              "at": 12,
+              "base": "d2",
+              "capture": "dr2-1",
+              "protocol": "modern",
+              "metric": "temperature",
+              "value": 19.8,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dr2-2",
+                "box": "DB-R",
+                "boot": "dr-new",
+                "seq": 2,
+                "source": "live",
+                "capture": "dr2-1",
+                "at": 12,
+                "base": "d2",
+                "metric": "temperature",
+                "value": 19.8
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dr2-3",
+              "box": "DB-R",
+              "boot": "dr-new",
+              "seq": 3,
+              "source": "live",
+              "at": 14,
+              "base": "d2",
+              "capture": "dr2-2",
+              "protocol": "modern",
+              "metric": "temperature",
+              "value": 20.2,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dr2-3",
+                "box": "DB-R",
+                "boot": "dr-new",
+                "seq": 3,
+                "source": "live",
+                "capture": "dr2-2",
+                "at": 14,
+                "base": "d2",
+                "metric": "temperature",
+                "value": 20.2
+              },
+              "late": false,
+              "lateLinkedRange": null
+            },
+            {
+              "id": "dr2-4",
+              "box": "DB-R",
+              "boot": "dr-new",
+              "seq": 4,
+              "source": "live",
+              "at": 16,
+              "base": "d2",
+              "capture": "dr2-3",
+              "protocol": "modern",
+              "metric": "temperature",
+              "value": 20,
+              "readings": null,
+              "arrivedAt": null,
+              "raw": {
+                "id": "dr2-4",
+                "box": "DB-R",
+                "boot": "dr-new",
+                "seq": 4,
+                "source": "live",
+                "capture": "dr2-3",
+                "at": 16,
+                "base": "d2",
+                "metric": "temperature",
+                "value": 20
+              },
+              "late": false,
+              "lateLinkedRange": null
+            }
+          ],
+          "activeInterval": {
+            "id": "iv-rep_ce0f93691f6b",
+            "showId": "m2",
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_ce0f93691f6b",
+            "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+            "start": 36,
+            "end": 42,
+            "source": "live",
+            "base": "d2",
+            "trackId": "d-right",
+            "packageId": null,
+            "temporary": true,
+            "mode": "live",
+            "origin": "command",
+            "archiveUsable": true,
+            "staleReason": null
+          },
+          "mountNow": [
+            {
+              "id": "m2-mount-pr",
+              "showId": "m2",
+              "screen": "right",
+              "assetId": "PR",
+              "rack": "流动展位·B1 右架（合成架位 RACK-M-B1）",
+              "span": [
+                30,
+                42
+              ],
+              "source": "pack-m2-d2-track",
+              "note": null
+            }
+          ]
+        }
+      },
+      "center": {
+        "viewId": "m2-diff",
+        "mayDraw": true,
+        "canDrawChange": true,
+        "status": "ready",
+        "decision": {
+          "status": "ready",
+          "comparable": true,
+          "mayDraw": true,
+          "canDrawChange": true,
+          "base": "d2",
+          "commonValid": [
+            10,
+            30
+          ],
+          "pairs": [
+            {
+              "t": 10,
+              "delta": 0,
+              "left": {
+                "frameId": "dl2-1",
+                "at": 10,
+                "value": 3,
+                "metric": "windSpeed",
+                "source": "live",
+                "base": "d2"
+              },
+              "right": {
+                "frameId": "dr2-1",
+                "at": 10,
+                "value": 19.4,
+                "metric": "temperature",
+                "source": "live",
+                "base": "d2"
+              }
+            },
+            {
+              "t": 12,
+              "delta": 0,
+              "left": {
+                "frameId": "dl2-2",
+                "at": 12,
+                "value": 3.6,
+                "metric": "windSpeed",
+                "source": "live",
+                "base": "d2"
+              },
+              "right": {
+                "frameId": "dr2-2",
+                "at": 12,
+                "value": 19.8,
+                "metric": "temperature",
+                "source": "live",
+                "base": "d2"
+              }
+            },
+            {
+              "t": 14,
+              "delta": 0,
+              "left": {
+                "frameId": "dl2-3",
+                "at": 14,
+                "value": 4.1,
+                "metric": "windSpeed",
+                "source": "live",
+                "base": "d2"
+              },
+              "right": {
+                "frameId": "dr2-3",
+                "at": 14,
+                "value": 20.2,
+                "metric": "temperature",
+                "source": "live",
+                "base": "d2"
+              }
+            },
+            {
+              "t": 16,
+              "delta": 0,
+              "left": {
+                "frameId": "dl2-4",
+                "at": 16,
+                "value": 3.8,
+                "metric": "windSpeed",
+                "source": "live",
+                "base": "d2"
+              },
+              "right": {
+                "frameId": "dr2-4",
+                "at": 16,
+                "value": 20,
+                "metric": "temperature",
+                "source": "live",
+                "base": "d2"
+              }
+            }
+          ],
+          "pairedCount": 4,
+          "reasons": [],
+          "missing": [],
+          "granularity": 2,
+          "tolerance": 2,
+          "window": [
+            10,
+            16
+          ]
+        },
+        "sides": [
+          {
+            "trackId": "d-left",
+            "baseId": "d2",
+            "frameCount": 4,
+            "declaredMode": "live"
+          },
+          {
+            "trackId": "d-right",
+            "baseId": "d2",
+            "frameCount": 4,
+            "declaredMode": "live"
+          }
+        ],
+        "renderPairs": [
+          {
+            "t": 10,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-1",
+              "at": 10,
+              "value": 3,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-1",
+              "at": 10,
+              "value": 19.4,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 12,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-2",
+              "at": 12,
+              "value": 3.6,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-2",
+              "at": 12,
+              "value": 19.8,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 14,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-3",
+              "at": 14,
+              "value": 4.1,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-3",
+              "at": 14,
+              "value": 20.2,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          },
+          {
+            "t": 16,
+            "delta": 0,
+            "left": {
+              "frameId": "dl2-4",
+              "at": 16,
+              "value": 3.8,
+              "metric": "windSpeed",
+              "source": "live",
+              "base": "d2"
+            },
+            "right": {
+              "frameId": "dr2-4",
+              "at": 16,
+              "value": 20,
+              "metric": "temperature",
+              "source": "live",
+              "base": "d2"
+            }
+          }
+        ],
+        "deniedReason": null
+      },
+      "independent": [
+        {
+          "viewId": "m2-single-left",
+          "trackId": "d-left",
+          "status": "ready",
+          "comparable": true,
+          "mayDraw": true,
+          "canDrawChange": true,
+          "base": "d2",
+          "commonValid": [
+            10,
+            30
+          ],
+          "pairs": [
+            {
+              "t": 10,
+              "left": {
+                "frameId": "dl2-1",
+                "at": 10,
+                "value": 3,
+                "metric": "windSpeed"
+              },
+              "right": null
+            },
+            {
+              "t": 12,
+              "left": {
+                "frameId": "dl2-2",
+                "at": 12,
+                "value": 3.6,
+                "metric": "windSpeed"
+              },
+              "right": null
+            },
+            {
+              "t": 14,
+              "left": {
+                "frameId": "dl2-3",
+                "at": 14,
+                "value": 4.1,
+                "metric": "windSpeed"
+              },
+              "right": null
+            },
+            {
+              "t": 16,
+              "left": {
+                "frameId": "dl2-4",
+                "at": 16,
+                "value": 3.8,
+                "metric": "windSpeed"
+              },
+              "right": null
+            }
+          ],
+          "pairedCount": 4,
+          "reasons": [],
+          "missing": [],
+          "window": [
+            10,
+            16
+          ],
+          "label": "实况（合成观测盒）"
+        }
+      ],
+      "awaitingGroups": [],
+      "liveEvidence": {
+        "confirmed": true,
+        "evidence": [
+          {
+            "screen": "left",
+            "assetId": "PL2",
+            "reportId": "rep_84db1e817a78",
+            "at": 36,
+            "base": "d2",
+            "trackId": null
+          },
+          {
+            "screen": "right",
+            "assetId": "PR",
+            "reportId": "rep_ce0f93691f6b",
+            "at": 36,
+            "base": "d2",
+            "trackId": "d-right"
+          }
+        ],
+        "missing": [],
+        "requiredScreens": [
+          "left",
+          "right"
+        ]
+      },
+      "liveConfirmed": true,
+      "completionBlockers": [
+        {
+          "code": "SHOW_ALREADY_COMPLETED",
+          "message": "场次 m2 已完成于 t=42"
+        }
+      ],
+      "archive": [
+        {
+          "id": "arch-m2-d2-live",
+          "status": "handed-over",
+          "disposition": "accepted-complete-comparison",
+          "handover": "rcp_85bfdf2952fe",
+          "readyComparison": true,
+          "breakpoints": 1
+        }
+      ],
+      "clips": [
+        {
+          "id": "clip_4e9c9a07b73b",
+          "title": "m2 独立历史·d1 左轨风速（不暗示与 d2 右轨同刻）",
+          "status": "claimed",
+          "mode": "independent",
+          "base": "d1",
+          "range": {
+            "from": 0,
+            "to": 8
+          },
+          "version": 1,
+          "claims": 1,
+          "annotations": 0
+        },
+        {
+          "id": "clip_251823c31298",
+          "title": "m2 动态新场·d2 风速↔温度变化对照（合成实况）",
+          "status": "claimed",
+          "mode": "live",
+          "base": "d2",
+          "range": {
+            "from": 10,
+            "to": 16
+          },
+          "version": 1,
+          "claims": 1,
+          "annotations": 0
+        }
+      ],
+      "savedViews": [
+        {
+          "id": "hview_8aff3cbc8e64",
+          "showId": "m2",
+          "viewId": "m2-single-left",
+          "name": "流动场旧原点 d1·左轨风速独立历史",
+          "base": "d1",
+          "range": {
+            "from": 0,
+            "to": 8
+          },
+          "tracks": [
+            {
+              "trackId": "d-left",
+              "base": "d1",
+              "frameIds": [
+                "dl1-0",
+                "dl1-2",
+                "dl1-4",
+                "dl1-6",
+                "dl1-8"
+              ]
+            }
+          ],
+          "granularity": null,
+          "kind": "independent-history",
+          "savedAt": 32,
+          "digest": "digest_f8615f85ab42"
+        }
+      ]
+    }
+  }
+}
